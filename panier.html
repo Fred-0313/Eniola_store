@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panier - Eniola Store</title>
+    <link rel="stylesheet" href="CSS/Css_index.css">
+    <link rel="stylesheet" href="CSS/panier.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="../index.html">
+                        <h1>Eniola <span>Store</span></h1>
+                    </a>
+                </div>
+                
+                <nav class="nav-menu" id="navMenu">
+                    <ul>
+                        <li><a href="../index.html">Accueil</a></li>
+                        <li><a href="boutique.html">Boutique</a></li>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <a href="connexion.html" class="icon-btn">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <a href="panier.html" class="icon-btn cart-btn active">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Accueil</a>
+            <span>/</span>
+            <span>Panier</span>
+        </div>
+    </div>
+
+    <!-- Page Panier -->
+    <section class="cart-section">
+        <div class="container">
+            <div class="cart-header">
+                <h1><i class="fas fa-shopping-cart"></i> Mon Panier</h1>
+                <p id="cartItemCount">0 article(s)</p>
+            </div>
+
+            <div class="cart-container">
+                <!-- Liste des articles du panier -->
+                <div class="cart-items-section">
+                    <!-- Panier vide -->
+                    <div class="empty-cart" id="emptyCart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Votre panier est vide</h3>
+                        <p>Vous n'avez pas encore ajouté d'articles à votre panier</p>
+                        <a href="boutique.html" class="btn btn-primary">
+                            <i class="fas fa-shopping-bag"></i>
+                            Continuer vos achats
+                        </a>
+                    </div>
+
+                    <!-- Liste des articles (affichée quand le panier n'est pas vide) -->
+                    <div class="cart-items" id="cartItems" style="display: none;">
+                        <!-- Les articles seront générés dynamiquement -->
+                    </div>
+
+                    <!-- Actions du panier -->
+                    <div class="cart-actions" id="cartActions" style="display: none;">
+                        <a href="boutique.html" class="btn-link">
+                            <i class="fas fa-arrow-left"></i>
+                            Continuer vos achats
+                        </a>
+                        <button class="btn btn-secondary" id="clearCartBtn">
+                            <i class="fas fa-trash"></i>
+                            Vider le panier
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Résumé de la commande -->
+                <div class="cart-summary" id="cartSummary" style="display: none;">
+                    <h2>Résumé de la commande</h2>
+                    
+                    <div class="summary-item">
+                        <span>Sous-total (<span id="summaryItemCount">0</span> articles)</span>
+                        <span id="subtotal">0 FCFA</span>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Frais de livraison</span>
+                        <span id="shippingFee">Gratuit</span>
+                    </div>
+
+                    <div class="promo-code-section">
+                        <input type="text" id="promoCode" placeholder="Code promo">
+                        <button class="btn-apply-promo" id="applyPromoBtn">
+                            Appliquer
+                        </button>
+                    </div>
+
+                    <div class="promo-message" id="promoMessage" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Code promo appliqué : -<span id="promoDiscount">0</span> FCFA</span>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <span id="total">0 FCFA</span>
+                    </div>
+
+                    <button class="btn btn-primary btn-checkout" id="checkoutBtn">
+                        <i class="fas fa-lock"></i>
+                        Procéder au paiement
+                    </button>
+
+                    <div class="security-badges">
+                        <div class="badge-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Paiement sécurisé</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-truck"></i>
+                            <span>Livraison rapide</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-methods-info">
+                        <p>Nous acceptons :</p>
+                        <div class="payment-badges">
+                            <span class="payment-badge">MTN Money</span>
+                            <span class="payment-badge">Moov Money</span>
+                            <span class="payment-badge">Celtiis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section produits recommandés -->
+            <div class="recommended-section" id="recommendedSection" style="display: none;">
+                <h2 class="section-title">Vous pourriez aussi aimer</h2>
+                <div class="products-grid" id="recommendedProducts">
+                    <!-- Produits recommandés générés dynamiquement -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Eniola Store</h3>
+                    <p>Votre destination mode au Bénin. Portez la différence avec style et élégance.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="boutique.html">Boutique</a></li>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="compte.html">Mon compte</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Catégories</h4>
+                    <ul>
+                        <li><a href="boutique.html?cat=vetements">Vêtements</a></li>
+                        <li><a href="boutique.html?cat=pagnes">Pagnes</a></li>
+                        <li><a href="boutique.html?cat=chaussures">Chaussures</a></li>
+                        <li><a href="boutique.html?cat=accessoires">Accessoires</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Cotonou, Bénin</li>
+                        <li><i class="fas fa-phone"></i> +229 XX XX XX XX</li>
+                        <li><i class="fas fa-envelope"></i> contact@eniolastore.bj</li>
+                    </ul>
+                    <div class="payment-methods">
+                        <span>Paiement accepté:</span>
+                        <div class="payment-icons">
+                            <span class="payment-badge">MTN</span>
+                            <span class="payment-badge">Moov</span>
+                            <span class="payment-badge">Celtiis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Eniola Store. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de confirmation de suppression -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-dialog">
+            <div class="modal-content-dialog">
+                <h3>Confirmer la suppression</h3>
+                <p>Êtes-vous sûr de vouloir supprimer cet article du panier ?</p>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="cancelDeleteBtn">Annuler</button>
+                    <button class="btn btn-primary" id="confirmDeleteBtn">Supprimer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="JS/Js_index.js"></script>
+    <script src="JS/panier.js"></script>
+</body>
+</html>

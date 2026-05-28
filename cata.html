@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue — ETS CASIM ET FILS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap');
+
+        /* ═══════════════════════════════════
+           VARIABLES & RESET (identiques à index)
+        ═══════════════════════════════════ */
+        :root {
+            --primary:      #8B6914;
+            --primary-dark: #6A4F0F;
+            --primary-light:#C9A84C;
+            --secondary:    #1C1208;
+            --accent:       #F5EDD8;
+            --cream:        #FAF7F2;
+            --dark:         #1A1208;
+            --grey:         #7A7060;
+            --light-grey:   #F2EDE4;
+            --white:        #FFFFFF;
+            --wa:           #25D366;
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body:    'Jost', system-ui, sans-serif;
+            --radius:       4px;
+            --shadow:       0 4px 24px rgba(26,18,8,.10);
+            --shadow-lg:    0 12px 40px rgba(26,18,8,.18);
+            --transition:   .35s ease;
+        }
+
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:var(--font-body); color:var(--dark); background:var(--cream); line-height:1.65; }
+        img { display:block; max-width:100%; }
+        a   { text-decoration:none; color:inherit; }
+        ul  { list-style:none; }
+
+        .container { max-width:1240px; margin:0 auto; padding:0 24px; }
+        .gold-line  { display:block; width:48px; height:2px;
+                      background:linear-gradient(90deg,var(--primary),var(--primary-light));
+                      margin:0 auto 1.5rem; }
+
+        /* ═══════════════════════════════════
+           HEADER
+        ═══════════════════════════════════ */
+        .header {
+            position:sticky; top:0; z-index:1000;
+            background:rgba(250,247,242,.96);
+            backdrop-filter:blur(14px);
+            border-bottom:1px solid rgba(139,105,20,.12);
+            transition:box-shadow var(--transition);
+        }
+        .header.scrolled { box-shadow:0 4px 20px rgba(26,18,8,.10); }
+        .header-content { display:flex; align-items:center; justify-content:space-between; padding:18px 0; gap:20px; }
+
+        .logo { display:flex; flex-direction:column; }
+        .logo h1 { font-family:var(--font-display); font-size:1.55rem; font-weight:700; color:var(--dark); line-height:1.1; letter-spacing:.02em; }
+        .logo h1 span { color:var(--primary); }
+        .logo-tagline { font-size:.52rem; letter-spacing:.22em; color:var(--grey); text-transform:uppercase; font-weight:400; margin-top:2px; }
+
+        .nav-menu ul { display:flex; gap:30px; }
+        .nav-menu a { font-weight:500; font-size:.78rem; color:var(--grey); letter-spacing:.08em; text-transform:uppercase; position:relative; transition:color var(--transition); }
+        .nav-menu a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:1.5px; background:linear-gradient(90deg,var(--primary),var(--primary-light)); transition:width var(--transition); }
+        .nav-menu a:hover, .nav-menu a.active { color:var(--primary); }
+        .nav-menu a:hover::after, .nav-menu a.active::after { width:100%; }
+
+        .header-actions { display:flex; align-items:center; gap:12px; }
+        .header-wa-btn { display:flex; align-items:center; gap:7px; background:var(--wa); color:var(--white); padding:9px 18px; font-size:.72rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; border-radius:var(--radius); transition:var(--transition); border:none; cursor:pointer; }
+        .header-wa-btn:hover { background:#1fba58; transform:translateY(-1px); }
+
+        .cart-icon-btn { position:relative; background:none; border:none; cursor:pointer; color:var(--dark); font-size:1.15rem; padding:6px; display:flex; align-items:center; transition:color var(--transition); }
+        .cart-icon-btn:hover { color:var(--primary); }
+        .cart-badge { position:absolute; top:-5px; right:-6px; background:var(--primary); color:var(--white); font-size:.58rem; font-weight:700; min-width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center; padding:0 3px; opacity:0; transform:scale(0); transition:opacity .25s, transform .25s; }
+        .cart-badge.show { opacity:1; transform:scale(1); }
+
+        .mobile-menu-btn { display:none; background:none; border:none; font-size:1.3rem; cursor:pointer; color:var(--dark); }
+
+        /* ═══════════════════════════════════
+           HERO CATALOGUE
+        ═══════════════════════════════════ */
+        .catalogue-hero {
+            background: var(--dark);
+            padding: 80px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        .catalogue-hero::before {
+            content:'';
+            position:absolute; inset:0;
+            background: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1400&q=60') center/cover no-repeat;
+            opacity:.08;
+        }
+        .catalogue-hero::after {
+            content:'';
+            position:absolute; bottom:0; left:0; right:0; height:1px;
+            background:linear-gradient(90deg, transparent, rgba(201,168,76,.4), transparent);
+        }
+        .catalogue-hero .container { position:relative; z-index:1; }
+        .breadcrumb {
+            display:flex; align-items:center; gap:8px;
+            font-size:.68rem; letter-spacing:.14em; text-transform:uppercase;
+            color:rgba(201,168,76,.55); margin-bottom:1.4rem;
+        }
+        .breadcrumb a { color:rgba(201,168,76,.55); transition:color var(--transition); }
+        .breadcrumb a:hover { color:var(--primary-light); }
+        .breadcrumb i { font-size:.55rem; }
+
+        .catalogue-hero h1 {
+            font-family:var(--font-display);
+            font-size:clamp(2.4rem,4.5vw,3.8rem);
+            color:var(--white); font-weight:600; line-height:1.1;
+            margin-bottom:.8rem;
+        }
+        .catalogue-hero h1 em { font-style:italic; color:var(--primary-light); }
+        .catalogue-hero p { color:rgba(245,237,216,.55); font-size:.92rem; font-weight:300; max-width:520px; }
+
+        /* Stats rapides */
+        .hero-stats {
+            display:flex; gap:40px; margin-top:2.5rem;
+            padding-top:2rem;
+            border-top:1px solid rgba(139,105,20,.15);
+        }
+        .stat-item { text-align:center; }
+        .stat-num { font-family:var(--font-display); font-size:1.8rem; color:var(--primary-light); font-weight:600; line-height:1; }
+        .stat-label { font-size:.62rem; color:rgba(245,237,216,.4); letter-spacing:.14em; text-transform:uppercase; margin-top:4px; }
+
+        /* ═══════════════════════════════════
+           BARRE FILTRES
+        ═══════════════════════════════════ */
+        .filter-bar {
+            background:var(--white);
+            border-bottom:1px solid rgba(139,105,20,.1);
+            position:sticky; top:73px; z-index:900;
+            box-shadow:0 2px 12px rgba(26,18,8,.06);
+        }
+        .filter-bar-inner {
+            display:flex; align-items:center; justify-content:space-between;
+            gap:16px; padding:0;
+            flex-wrap:wrap;
+        }
+
+        /* Tabs catégorie */
+        .cat-tabs { display:flex; gap:0; overflow-x:auto; flex:1; }
+        .cat-tabs::-webkit-scrollbar { display:none; }
+        .cat-tab {
+            display:flex; align-items:center; gap:8px;
+            padding:16px 22px; font-size:.73rem; font-weight:500;
+            letter-spacing:.08em; text-transform:uppercase; color:var(--grey);
+            background:none; border:none; cursor:pointer;
+            border-bottom:2px solid transparent;
+            transition:all var(--transition); white-space:nowrap; flex-shrink:0;
+        }
+        .cat-tab:hover { color:var(--primary); background:var(--cream); }
+        .cat-tab.active { color:var(--primary); border-bottom-color:var(--primary); background:var(--accent); }
+        .cat-tab i { font-size:.85rem; }
+        .cat-tab .tab-count { font-size:.6rem; background:var(--light-grey); color:var(--grey); padding:2px 7px; border-radius:10px; font-weight:600; }
+        .cat-tab.active .tab-count { background:rgba(139,105,20,.15); color:var(--primary); }
+
+        /* Droite de la barre */
+        .filter-controls { display:flex; align-items:center; gap:12px; padding:10px 16px 10px 0; flex-shrink:0; }
+        .search-box {
+            display:flex; align-items:center; gap:8px;
+            background:var(--cream); border:1px solid rgba(139,105,20,.2);
+            padding:8px 14px; border-radius:var(--radius);
+            transition:border-color var(--transition);
+        }
+        .search-box:focus-within { border-color:var(--primary); }
+        .search-box i { color:var(--grey); font-size:.8rem; }
+        .search-box input { background:none; border:none; outline:none; font-family:var(--font-body); font-size:.78rem; color:var(--dark); width:160px; }
+        .search-box input::placeholder { color:var(--grey); }
+
+        .view-toggle { display:flex; gap:4px; }
+        .view-btn { background:none; border:1px solid rgba(139,105,20,.15); width:34px; height:34px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--grey); font-size:.82rem; transition:var(--transition); border-radius:var(--radius); }
+        .view-btn.active, .view-btn:hover { background:var(--primary); color:var(--white); border-color:var(--primary); }
+
+        .sort-select {
+            background:var(--cream); border:1px solid rgba(139,105,20,.2);
+            padding:8px 12px; font-family:var(--font-body); font-size:.75rem;
+            color:var(--dark); outline:none; cursor:pointer; border-radius:var(--radius);
+        }
+
+        /* ═══════════════════════════════════
+           CATALOGUE BODY
+        ═══════════════════════════════════ */
+        .catalogue-body { padding:40px 0 80px; }
+        .catalogue-layout { display:flex; gap:28px; }
+
+        /* Panneau latéral */
+        .sidebar {
+            width:240px; flex-shrink:0;
+        }
+        .sidebar-section { margin-bottom:24px; }
+        .sidebar-title { font-size:.68rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--grey); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid rgba(139,105,20,.1); }
+        .filter-option { display:flex; align-items:center; gap:10px; padding:7px 0; cursor:pointer; }
+        .filter-option input[type=checkbox] { accent-color:var(--primary); width:15px; height:15px; cursor:pointer; }
+        .filter-option label { font-size:.8rem; cursor:pointer; color:var(--dark); transition:color var(--transition); flex:1; }
+        .filter-option:hover label { color:var(--primary); }
+        .filter-option .opt-count { font-size:.65rem; color:var(--grey); }
+
+        .badge-filter { display:inline-flex; align-items:center; gap:6px; background:var(--accent); border:1px solid rgba(139,105,20,.2); padding:5px 12px; font-size:.7rem; color:var(--primary); cursor:pointer; transition:var(--transition); border-radius:2px; margin:3px 2px; }
+        .badge-filter:hover, .badge-filter.active { background:var(--primary); color:var(--white); border-color:var(--primary); }
+
+        .sidebar-wa-card {
+            background:var(--dark); padding:20px; border-radius:var(--radius);
+            text-align:center; margin-top:8px;
+        }
+        .sidebar-wa-card p { color:rgba(245,237,216,.6); font-size:.75rem; line-height:1.6; margin-bottom:12px; font-weight:300; }
+        .sidebar-wa-card a {
+            display:flex; align-items:center; justify-content:center; gap:7px;
+            background:var(--wa); color:var(--white); padding:10px; font-size:.73rem;
+            font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+            border-radius:var(--radius); transition:var(--transition);
+        }
+        .sidebar-wa-card a:hover { background:#1fba58; }
+
+        /* Grille produits */
+        .products-area { flex:1; min-width:0; }
+        .results-bar { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+        .results-count { font-size:.78rem; color:var(--grey); }
+        .results-count strong { color:var(--dark); font-weight:600; }
+
+        /* ─── GRID VIEW ─── */
+        .products-grid-cat {
+            display:grid;
+            grid-template-columns:repeat(3, 1fr);
+            gap:20px;
+        }
+        .products-grid-cat.list-view {
+            grid-template-columns:1fr;
+        }
+
+        /* ─── PRODUCT CARD ─── */
+        .prod-card {
+            background:var(--white);
+            border:1px solid rgba(139,105,20,.08);
+            overflow:hidden;
+            position:relative;
+            transition:transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+            display:flex; flex-direction:column;
+        }
+        .prod-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:rgba(139,105,20,.18); }
+
+        /* Badges */
+        .prod-badge-wrap { position:absolute; top:12px; left:12px; z-index:2; display:flex; flex-direction:column; gap:5px; }
+        .prod-badge {
+            font-size:.58rem; font-weight:700; padding:3px 10px;
+            letter-spacing:.08em; text-transform:uppercase; display:inline-block;
+        }
+        .prod-badge.new    { background:var(--primary); color:var(--white); }
+        .prod-badge.hot    { background:linear-gradient(135deg,#7C3D00,#C05A00); color:var(--white); }
+        .prod-badge.custom { background:var(--dark); color:var(--primary-light); }
+        .prod-badge.promo  { background:#2E7D32; color:var(--white); }
+
+        /* Image */
+        .prod-image { position:relative; overflow:hidden; aspect-ratio:4/3; }
+        .prod-image img { width:100%; height:100%; object-fit:cover; transition:transform .65s ease, filter .4s; filter:brightness(.96) saturate(.9); }
+        .prod-card:hover .prod-image img { transform:scale(1.07); filter:brightness(1) saturate(1); }
+        .prod-overlay {
+            position:absolute; inset:0;
+            background:rgba(26,18,8,.45);
+            display:flex; align-items:center; justify-content:center; gap:10px;
+            opacity:0; transition:opacity var(--transition);
+        }
+        .prod-card:hover .prod-overlay { opacity:1; }
+        .overlay-btn {
+            width:40px; height:40px; border-radius:50%;
+            background:var(--white); border:none; cursor:pointer;
+            display:flex; align-items:center; justify-content:center;
+            color:var(--dark); font-size:.9rem;
+            transition:var(--transition); transform:translateY(8px);
+        }
+        .prod-card:hover .overlay-btn { transform:translateY(0); }
+        .prod-card:hover .overlay-btn:nth-child(2) { transition-delay:.06s; }
+        .prod-card:hover .overlay-btn:nth-child(3) { transition-delay:.12s; }
+        .overlay-btn:hover { background:var(--primary); color:var(--white); }
+
+        /* Wishlist */
+        .wishlist-btn {
+            position:absolute; top:12px; right:12px; z-index:2;
+            width:32px; height:32px; border-radius:50%;
+            background:rgba(255,255,255,.85); border:none; cursor:pointer;
+            display:flex; align-items:center; justify-content:center;
+            color:var(--grey); font-size:.8rem;
+            transition:var(--transition); backdrop-filter:blur(4px);
+        }
+        .wishlist-btn:hover, .wishlist-btn.active { background:var(--white); color:#e74c3c; }
+
+        /* Infos */
+        .prod-info { padding:16px 16px 18px; flex:1; display:flex; flex-direction:column; }
+        .prod-category { font-size:.6rem; letter-spacing:.18em; text-transform:uppercase; color:var(--primary); font-weight:500; margin-bottom:5px; }
+        .prod-name { font-family:var(--font-display); font-size:1.1rem; font-weight:600; color:var(--dark); margin-bottom:4px; line-height:1.25; }
+        .prod-desc { font-size:.76rem; color:var(--grey); margin-bottom:10px; font-weight:300; line-height:1.6; flex:1; }
+        .prod-tags { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:12px; }
+        .prod-tag { font-size:.6rem; background:var(--light-grey); color:var(--grey); padding:2px 8px; border-radius:2px; letter-spacing:.06em; }
+
+        .prod-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; }
+        .prod-price { font-weight:600; color:var(--primary); font-size:.88rem; }
+        .prod-price small { display:block; font-size:.6rem; color:var(--grey); font-weight:400; }
+
+        .btn-add {
+            display:flex; align-items:center; gap:6px;
+            background:var(--accent); color:var(--primary);
+            border:1.5px solid rgba(139,105,20,.25);
+            padding:8px 14px; font-family:var(--font-body);
+            font-size:.7rem; font-weight:600; letter-spacing:.07em; text-transform:uppercase;
+            cursor:pointer; transition:var(--transition); border-radius:var(--radius);
+            white-space:nowrap;
+        }
+        .btn-add:hover { background:var(--primary); color:var(--white); border-color:var(--primary); transform:translateY(-1px); }
+        .btn-add.added { background:var(--primary); color:var(--white); border-color:var(--primary); }
+
+        /* ─── LIST VIEW override ─── */
+        .list-view .prod-card { flex-direction:row; }
+        .list-view .prod-image { width:220px; flex-shrink:0; aspect-ratio:unset; min-height:180px; }
+        .list-view .prod-info  { padding:20px 22px; }
+        .list-view .prod-name  { font-size:1.25rem; }
+        .list-view .prod-desc  { -webkit-line-clamp:unset; }
+
+        /* ═══════════════════════════════════
+           SECTION BANNIÈRE PROMO
+        ═══════════════════════════════════ */
+        .promo-banner {
+            background:linear-gradient(135deg, var(--dark) 0%, #2A1E08 100%);
+            border:1px solid rgba(139,105,20,.2);
+            padding:32px 36px;
+            display:flex; align-items:center; justify-content:space-between;
+            gap:24px; margin:28px 0; position:relative; overflow:hidden;
+        }
+        .promo-banner::before {
+            content:'';
+            position:absolute; right:-40px; top:-40px;
+            width:200px; height:200px; border-radius:50%;
+            border:1px solid rgba(139,105,20,.15);
+        }
+        .promo-banner::after {
+            content:'';
+            position:absolute; right:20px; top:20px;
+            width:120px; height:120px; border-radius:50%;
+            border:1px solid rgba(139,105,20,.1);
+        }
+        .promo-text { flex:1; position:relative; z-index:1; }
+        .promo-label { font-size:.6rem; letter-spacing:.3em; text-transform:uppercase; color:var(--primary-light); margin-bottom:6px; }
+        .promo-text h3 { font-family:var(--font-display); font-size:1.6rem; color:var(--white); margin-bottom:6px; }
+        .promo-text p  { color:rgba(245,237,216,.5); font-size:.82rem; font-weight:300; }
+        .promo-action { position:relative; z-index:1; flex-shrink:0; }
+        .btn-wa-promo {
+            display:flex; align-items:center; gap:8px;
+            background:var(--wa); color:var(--white);
+            padding:12px 24px; font-family:var(--font-body);
+            font-size:.78rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+            border-radius:var(--radius); transition:var(--transition); border:none; cursor:pointer;
+            box-shadow:0 6px 20px rgba(37,211,102,.3);
+        }
+        .btn-wa-promo:hover { background:#1fba58; transform:translateY(-2px); box-shadow:0 10px 28px rgba(37,211,102,.4); }
+
+        /* ═══════════════════════════════════
+           SECTION CATÉGORIE HEADER
+        ═══════════════════════════════════ */
+        .cat-section-title {
+            display:flex; align-items:center; gap:14px;
+            margin-bottom:20px; margin-top:10px;
+        }
+        .cat-section-title h2 { font-family:var(--font-display); font-size:1.5rem; font-weight:600; }
+        .cat-section-title::after { content:''; flex:1; height:1px; background:rgba(139,105,20,.12); }
+
+        /* ═══════════════════════════════════
+           MODALE PRODUIT
+        ═══════════════════════════════════ */
+        .modal-overlay {
+            position:fixed; inset:0; z-index:3000;
+            background:rgba(26,18,8,.7);
+            opacity:0; visibility:hidden;
+            transition:opacity .35s, visibility .35s;
+            backdrop-filter:blur(4px);
+        }
+        .modal-overlay.open { opacity:1; visibility:visible; }
+        .modal-box {
+            position:fixed; top:50%; left:50%;
+            transform:translate(-50%,-42%);
+            width:min(840px, 94vw); max-height:88vh;
+            background:var(--white); z-index:3001;
+            display:grid; grid-template-columns:1fr 1fr;
+            opacity:0; visibility:hidden;
+            transition:opacity .35s, transform .35s, visibility .35s;
+            overflow:hidden;
+        }
+        .modal-overlay.open .modal-box {
+            opacity:1; visibility:visible;
+            transform:translate(-50%,-50%);
+        }
+        .modal-img { position:relative; }
+        .modal-img img { width:100%; height:100%; object-fit:cover; min-height:380px; }
+        .modal-img-badge { position:absolute; top:16px; left:16px; }
+        .modal-close {
+            position:absolute; top:14px; right:14px; z-index:10;
+            width:36px; height:36px; border-radius:50%;
+            background:rgba(255,255,255,.9); border:none; cursor:pointer;
+            display:flex; align-items:center; justify-content:center;
+            color:var(--dark); font-size:.9rem; transition:var(--transition);
+        }
+        .modal-close:hover { background:var(--primary); color:var(--white); }
+        .modal-info { padding:32px 28px; overflow-y:auto; display:flex; flex-direction:column; }
+        .modal-cat { font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--primary); font-weight:500; margin-bottom:8px; }
+        .modal-name { font-family:var(--font-display); font-size:1.9rem; font-weight:600; line-height:1.1; margin-bottom:.8rem; }
+        .modal-desc { color:var(--grey); font-size:.85rem; line-height:1.75; font-weight:300; margin-bottom:1.4rem; }
+        .modal-specs { margin-bottom:1.4rem; }
+        .modal-specs-title { font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--grey); margin-bottom:10px; }
+        .spec-row { display:flex; gap:10px; padding:8px 0; border-bottom:1px solid rgba(139,105,20,.07); font-size:.8rem; }
+        .spec-label { color:var(--grey); font-weight:400; min-width:120px; flex-shrink:0; }
+        .spec-value { color:var(--dark); font-weight:500; }
+        .modal-price { font-family:var(--font-display); font-size:1.3rem; color:var(--primary); margin-bottom:1.4rem; }
+        .modal-actions { display:flex; flex-direction:column; gap:10px; margin-top:auto; }
+        .btn-modal-add {
+            display:flex; align-items:center; justify-content:center; gap:9px;
+            background:var(--accent); color:var(--primary);
+            border:1.5px solid rgba(139,105,20,.25);
+            padding:13px; font-family:var(--font-body);
+            font-size:.78rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+            cursor:pointer; transition:var(--transition); border-radius:var(--radius);
+        }
+        .btn-modal-add:hover { background:var(--primary); color:var(--white); border-color:var(--primary); }
+        .btn-modal-wa {
+            display:flex; align-items:center; justify-content:center; gap:9px;
+            background:var(--wa); color:var(--white);
+            border:none; padding:13px; font-family:var(--font-body);
+            font-size:.78rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+            cursor:pointer; transition:var(--transition); border-radius:var(--radius);
+            box-shadow:0 4px 14px rgba(37,211,102,.25);
+        }
+        .btn-modal-wa:hover { background:#1fba58; transform:translateY(-1px); }
+
+        /* ═══════════════════════════════════
+           PANIER DRAWER (repris de index)
+        ═══════════════════════════════════ */
+        .cart-overlay { position:fixed; inset:0; z-index:2000; background:rgba(26,18,8,.55); opacity:0; visibility:hidden; transition:opacity .35s ease, visibility .35s ease; backdrop-filter:blur(2px); }
+        .cart-overlay.open { opacity:1; visibility:visible; }
+        .cart-drawer { position:fixed; top:0; right:0; bottom:0; width:420px; max-width:95vw; background:var(--cream); z-index:2001; display:flex; flex-direction:column; transform:translateX(100%); transition:transform .4s cubic-bezier(.16,1,.3,1); box-shadow:-8px 0 40px rgba(26,18,8,.18); }
+        .cart-drawer.open { transform:translateX(0); }
+        .cart-drawer-head { display:flex; align-items:center; justify-content:space-between; padding:22px 24px 18px; border-bottom:1px solid rgba(139,105,20,.14); background:var(--white); flex-shrink:0; }
+        .cart-drawer-title { font-family:var(--font-display); font-size:1.3rem; font-weight:600; color:var(--dark); display:flex; align-items:center; gap:10px; }
+        .cart-drawer-title i { color:var(--primary); font-size:1rem; }
+        .cart-item-count-label { font-size:.7rem; font-weight:400; font-family:var(--font-body); color:var(--grey); letter-spacing:.06em; }
+        .cart-close-btn { background:none; border:none; cursor:pointer; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--grey); font-size:1rem; transition:var(--transition); }
+        .cart-close-btn:hover { background:var(--light-grey); color:var(--dark); }
+        .cart-drawer-body { flex:1; overflow-y:auto; padding:16px 24px; }
+        .cart-drawer-body::-webkit-scrollbar { width:4px; }
+        .cart-drawer-body::-webkit-scrollbar-thumb { background:rgba(139,105,20,.2); border-radius:2px; }
+        .cart-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center; gap:14px; color:var(--grey); padding:40px 20px; }
+        .cart-empty i { font-size:3rem; color:rgba(139,105,20,.25); }
+        .cart-empty p { font-size:.88rem; line-height:1.6; font-weight:300; }
+        .cart-empty strong { display:block; font-family:var(--font-display); font-size:1.1rem; color:var(--dark); margin-bottom:4px; font-weight:600; }
+        .cart-item { display:grid; grid-template-columns:72px 1fr auto; gap:14px; align-items:start; padding:16px 0; border-bottom:1px solid rgba(139,105,20,.08); animation:slideInItem .3s ease; }
+        @keyframes slideInItem { from{opacity:0;transform:translateX(16px)} to{opacity:1;transform:none} }
+        .cart-item-img { width:72px; height:72px; object-fit:cover; border:1px solid rgba(139,105,20,.12); flex-shrink:0; }
+        .cart-item-info { min-width:0; }
+        .cart-item-name { font-family:var(--font-display); font-size:.95rem; font-weight:600; color:var(--dark); margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .cart-item-sub { font-size:.72rem; color:var(--grey); margin-bottom:10px; font-weight:300; }
+        .cart-item-qty { display:flex; align-items:center; gap:0; border:1px solid rgba(139,105,20,.2); width:fit-content; }
+        .qty-btn { background:none; border:none; cursor:pointer; width:28px; height:28px; display:flex; align-items:center; justify-content:center; color:var(--primary); font-size:.85rem; transition:background var(--transition); }
+        .qty-btn:hover { background:var(--accent); }
+        .qty-val { font-size:.8rem; font-weight:600; color:var(--dark); min-width:28px; text-align:center; padding:0 4px; line-height:28px; border-left:1px solid rgba(139,105,20,.2); border-right:1px solid rgba(139,105,20,.2); }
+        .cart-item-remove { background:none; border:none; cursor:pointer; color:rgba(139,105,20,.4); font-size:.85rem; transition:color var(--transition); padding:4px; flex-shrink:0; }
+        .cart-item-remove:hover { color:#c0392b; }
+        .cart-item-note-toggle { background:none; border:none; cursor:pointer; font-size:.7rem; color:var(--primary); font-family:var(--font-body); padding:0; margin-top:6px; display:flex; align-items:center; gap:4px; transition:color var(--transition); }
+        .cart-item-note-toggle:hover { color:var(--primary-dark); }
+        .cart-item-note { max-height:0; overflow:hidden; transition:max-height .3s ease; }
+        .cart-item-note.open { max-height:100px; }
+        .cart-item-note textarea { width:100%; margin-top:6px; padding:7px 10px; font-family:var(--font-body); font-size:.75rem; color:var(--dark); border:1px solid rgba(139,105,20,.2); background:var(--white); resize:none; outline:none; transition:border-color var(--transition); height:58px; }
+        .cart-item-note textarea:focus { border-color:var(--primary); }
+        .cart-drawer-foot { padding:18px 24px 24px; border-top:1px solid rgba(139,105,20,.14); background:var(--white); flex-shrink:0; }
+        .cart-summary-row { display:flex; justify-content:space-between; align-items:center; padding:5px 0; font-size:.82rem; color:var(--grey); }
+        .cart-summary-row.total { font-family:var(--font-display); font-size:1.05rem; color:var(--dark); font-weight:600; border-top:1px solid rgba(139,105,20,.12); margin-top:8px; padding-top:12px; }
+        .cart-summary-row.total span:last-child { color:var(--primary); }
+        .cart-note-global { margin:14px 0; }
+        .cart-note-global label { display:block; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--grey); margin-bottom:6px; font-weight:500; }
+        .cart-note-global textarea { width:100%; padding:10px 12px; font-family:var(--font-body); font-size:.8rem; color:var(--dark); border:1px solid rgba(139,105,20,.2); background:var(--cream); resize:none; outline:none; height:70px; transition:border-color var(--transition); }
+        .cart-note-global textarea:focus { border-color:var(--primary); }
+        .btn-send-cart { width:100%; margin-top:14px; background:var(--wa); color:var(--white); padding:14px 0; border:none; cursor:pointer; font-family:var(--font-body); font-size:.82rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; display:flex; align-items:center; justify-content:center; gap:9px; transition:var(--transition); border-radius:var(--radius); box-shadow:0 6px 18px rgba(37,211,102,.28); }
+        .btn-send-cart:hover { background:#1fba58; transform:translateY(-1px); box-shadow:0 10px 26px rgba(37,211,102,.38); }
+        .btn-send-cart i { font-size:1.05rem; }
+        .btn-clear-cart { width:100%; margin-top:8px; background:none; border:1px solid rgba(139,105,20,.18); color:var(--grey); padding:9px 0; font-family:var(--font-body); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; transition:var(--transition); border-radius:var(--radius); }
+        .btn-clear-cart:hover { border-color:var(--primary); color:var(--primary); }
+
+        /* Toast */
+        .cart-toast { position:fixed; bottom:100px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--dark); color:var(--white); padding:12px 22px; font-size:.8rem; letter-spacing:.04em; z-index:4000; opacity:0; transition:opacity .3s ease, transform .3s ease; display:flex; align-items:center; gap:9px; pointer-events:none; white-space:nowrap; box-shadow:0 8px 24px rgba(0,0,0,.25); }
+        .cart-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+        .cart-toast i { color:var(--wa); font-size:.9rem; }
+
+        /* ═══════════════════════════════════
+           FOOTER
+        ═══════════════════════════════════ */
+        .footer { background:#0A0805; color:rgba(245,237,216,.65); padding:56px 0 0; }
+        .footer-bottom { text-align:center; padding:20px 0; font-size:.72rem; opacity:.4; border-top:1px solid rgba(139,105,20,.12); }
+        .footer-mini { display:flex; justify-content:space-between; align-items:flex-start; gap:40px; padding-bottom:36px; flex-wrap:wrap; }
+        .footer-mini-brand h3 { font-family:var(--font-display); font-size:1.2rem; color:var(--white); }
+        .footer-mini-brand span { font-size:.52rem; letter-spacing:.22em; text-transform:uppercase; color:var(--primary-light); display:block; margin-top:2px; }
+        .footer-mini-brand p { font-size:.8rem; color:rgba(245,237,216,.4); margin-top:10px; max-width:280px; font-weight:300; }
+        .footer-mini-links { display:flex; gap:40px; }
+        .footer-mini-links div h4 { font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--white); margin-bottom:12px; }
+        .footer-mini-links div ul { display:flex; flex-direction:column; gap:8px; }
+        .footer-mini-links div ul a { font-size:.8rem; color:rgba(245,237,216,.5); transition:color var(--transition); }
+        .footer-mini-links div ul a:hover { color:var(--primary-light); }
+
+        /* ═══════════════════════════════════
+           WA FLOAT
+        ═══════════════════════════════════ */
+        .wa-float { position:fixed; bottom:28px; right:28px; z-index:999; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+        .wa-float-btn { width:58px; height:58px; border-radius:50%; background:var(--wa); color:var(--white); display:flex; align-items:center; justify-content:center; font-size:1.55rem; box-shadow:0 6px 22px rgba(37,211,102,.45); transition:var(--transition); cursor:pointer; border:none; animation:waPulse 2.5s ease-in-out infinite; text-decoration:none; }
+        .wa-float-btn:hover { transform:scale(1.12); background:#1fba58; }
+        @keyframes waPulse { 0%,100%{box-shadow:0 6px 22px rgba(37,211,102,.45)} 50%{box-shadow:0 6px 22px rgba(37,211,102,.45),0 0 0 12px rgba(37,211,102,.12)} }
+
+        /* ═══════════════════════════════════
+           NO RESULTS
+        ═══════════════════════════════════ */
+        .no-results { text-align:center; padding:60px 20px; color:var(--grey); }
+        .no-results i { font-size:2.5rem; color:rgba(139,105,20,.2); margin-bottom:14px; }
+        .no-results p { font-size:.9rem; }
+
+        /* ═══════════════════════════════════
+           ANIMATIONS
+        ═══════════════════════════════════ */
+        @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:none} }
+        .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+        .reveal.visible { opacity:1; transform:none; }
+
+        /* ═══════════════════════════════════
+           PAGINATION
+        ═══════════════════════════════════ */
+        .pagination { display:flex; justify-content:center; align-items:center; gap:6px; margin-top:40px; }
+        .page-btn { width:36px; height:36px; border:1px solid rgba(139,105,20,.2); background:none; cursor:pointer; font-family:var(--font-body); font-size:.8rem; color:var(--grey); transition:var(--transition); border-radius:var(--radius); display:flex; align-items:center; justify-content:center; }
+        .page-btn:hover, .page-btn.active { background:var(--primary); color:var(--white); border-color:var(--primary); }
+        .page-btn.arrow { font-size:.7rem; }
+
+        /* ═══════════════════════════════════
+           RESPONSIVE
+        ═══════════════════════════════════ */
+        @media (max-width:1024px) {
+            .sidebar { display:none; }
+            .products-grid-cat { grid-template-columns:repeat(2,1fr); }
+        }
+        @media (max-width:768px) {
+            .nav-menu { display:none; }
+            .nav-menu.open { display:block; position:absolute; top:100%; left:0; right:0; background:var(--cream); border-top:1px solid rgba(139,105,20,.1); box-shadow:0 8px 24px rgba(26,18,8,.1); padding:20px 24px; z-index:100; }
+            .nav-menu.open ul { flex-direction:column; gap:18px; }
+            .mobile-menu-btn { display:block; }
+            .header-wa-btn { display:none; }
+            .hero-stats { gap:20px; }
+            .promo-banner { flex-direction:column; text-align:center; }
+            .filter-controls { padding:8px; }
+            .search-box input { width:110px; }
+            .modal-box { grid-template-columns:1fr; }
+            .modal-img { max-height:250px; }
+            .footer-mini { flex-direction:column; gap:24px; }
+            .footer-mini-links { gap:20px; flex-wrap:wrap; }
+            .cat-tab { padding:14px 14px; font-size:.68rem; }
+        }
+        @media (max-width:480px) {
+            .products-grid-cat { grid-template-columns:1fr; }
+            .cart-drawer { width:100%; max-width:100%; }
+            .list-view .prod-card { flex-direction:column; }
+            .list-view .prod-image { width:100%; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- OVERLAYS & PANIER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Panier">
+    <div class="cart-drawer-head">
+        <div class="cart-drawer-title">
+            <i class="fas fa-shopping-basket"></i>
+            Mon Panier
+            <span class="cart-item-count-label" id="cartCountLabel">— 0 article</span>
+        </div>
+        <button class="cart-close-btn" id="cartCloseBtn"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-drawer-body" id="cartBody">
+        <div class="cart-empty" id="cartEmpty">
+            <i class="fas fa-shopping-basket"></i>
+            <div><strong>Votre panier est vide</strong><p>Ajoutez des articles depuis le catalogue.</p></div>
+        </div>
+        <div id="cartItemsList"></div>
+    </div>
+    <div class="cart-drawer-foot" id="cartFoot" style="display:none">
+        <div class="cart-summary-row"><span>Nombre d'articles</span><span id="footItemCount">0</span></div>
+        <div class="cart-summary-row total"><span>Total estimé</span><span id="footTotal">Sur devis</span></div>
+        <div class="cart-note-global">
+            <label for="cartGlobalNote"><i class="fas fa-pen"></i>&nbsp; Note pour votre commande</label>
+            <textarea id="cartGlobalNote" placeholder="Ex : couleur souhaitée, dimensions, délai..."></textarea>
+        </div>
+        <button class="btn-send-cart" id="btnSendCart"><i class="fab fa-whatsapp"></i> Envoyer ma commande sur WhatsApp</button>
+        <button class="btn-clear-cart" id="btnClearCart"><i class="fas fa-trash-alt"></i>&nbsp; Vider le panier</button>
+    </div>
+</aside>
+<div class="cart-toast" id="cartToast"><i class="fas fa-check-circle"></i><span id="cartToastMsg">Article ajouté !</span></div>
+
+<!-- MODALE PRODUIT -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box" id="modalBox">
+        <div class="modal-img">
+            <img id="modalImg" src="" alt="">
+            <div class="modal-img-badge" id="modalBadge"></div>
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-info">
+            <div class="modal-cat" id="modalCat"></div>
+            <div class="modal-name" id="modalName"></div>
+            <div class="modal-desc" id="modalDesc"></div>
+            <div class="modal-specs">
+                <div class="modal-specs-title">Caractéristiques</div>
+                <div id="modalSpecs"></div>
+            </div>
+            <div class="modal-price" id="modalPrice"></div>
+            <div class="modal-actions" id="modalActions"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════ HEADER ════════════════ -->
+<header class="header" id="mainHeader">
+    <div class="container">
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <h1>ETS CASIM <span>&amp; FILS</span></h1>
+                <span class="logo-tagline">Matelasserie · Capitonnage · Garnissage</span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="catalogue.html" class="active">Catalogue</a></li>
+                    <li><a href="index.html#savoir-faire">Savoir-faire</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="https://wa.me/22900000000?text=Bonjour%20ETS%20CASIM%20ET%20FILS%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" class="header-wa-btn">
+                    <i class="fab fa-whatsapp"></i> Commander
+                </a>
+                <button class="cart-icon-btn" id="cartOpenBtn" title="Mon panier">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="catalogue-hero">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Accueil</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Catalogue</span>
+        </div>
+        <h1>Notre <em>Catalogue</em></h1>
+        <p>Découvrez l'ensemble de nos créations artisanales — chaque pièce confectionnée sur mesure selon vos désirs.</p>
+        <div class="hero-stats">
+            <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">Catégories</div></div>
+            <div class="stat-item"><div class="stat-num">20+</div><div class="stat-label">Modèles</div></div>
+            <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Sur mesure</div></div>
+            <div class="stat-item"><div class="stat-num">20+</div><div class="stat-label">Ans d'expérience</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════ BARRE FILTRES ════════════════ -->
+<div class="filter-bar" id="filterBar">
+    <div class="container" style="padding:0 24px;">
+        <div class="filter-bar-inner">
+            <div class="cat-tabs" id="catTabs">
+                <button class="cat-tab active" data-cat="all" onclick="filterCat(this,'all')">
+                    <i class="fas fa-th"></i> Tout <span class="tab-count" id="cnt-all">20</span>
+                </button>
+                <button class="cat-tab" data-cat="divans" onclick="filterCat(this,'divans')">
+                    <i class="fas fa-couch"></i> Divans &amp; Salons <span class="tab-count" id="cnt-divans">6</span>
+                </button>
+                <button class="cat-tab" data-cat="chambres" onclick="filterCat(this,'chambres')">
+                    <i class="fas fa-bed"></i> Canapés de Chambre <span class="tab-count" id="cnt-chambres">5</span>
+                </button>
+                <button class="cat-tab" data-cat="literie" onclick="filterCat(this,'literie')">
+                    <i class="fas fa-layer-group"></i> Draps &amp; Literie <span class="tab-count" id="cnt-literie">5</span>
+                </button>
+                <button class="cat-tab" data-cat="rideaux" onclick="filterCat(this,'rideaux')">
+                    <i class="fas fa-align-justify"></i> Rideaux &amp; Voilages <span class="tab-count" id="cnt-rideaux">4</span>
+                </button>
+            </div>
+            <div class="filter-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Rechercher..." oninput="filterSearch()">
+                </div>
+                <div class="view-toggle">
+                    <button class="view-btn active" id="viewGrid" title="Vue grille" onclick="setView('grid')"><i class="fas fa-th-large"></i></button>
+                    <button class="view-btn" id="viewList" title="Vue liste" onclick="setView('list')"><i class="fas fa-list"></i></button>
+                </div>
+                <select class="sort-select" id="sortSelect" onchange="sortProducts()">
+                    <option value="default">Trier par</option>
+                    <option value="az">Nom A–Z</option>
+                    <option value="za">Nom Z–A</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════ CORPS CATALOGUE ════════════════ -->
+<section class="catalogue-body">
+    <div class="container">
+        <div class="catalogue-layout">
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Matières</div>
+                    <div class="filter-option"><input type="checkbox" id="f1"><label for="f1">Velours</label><span class="opt-count">5</span></div>
+                    <div class="filter-option"><input type="checkbox" id="f2"><label for="f2">Simili cuir</label><span class="opt-count">4</span></div>
+                    <div class="filter-option"><input type="checkbox" id="f3"><label for="f3">Coton égyptien</label><span class="opt-count">3</span></div>
+                    <div class="filter-option"><input type="checkbox" id="f4"><label for="f4">Lin naturel</label><span class="opt-count">3</span></div>
+                    <div class="filter-option"><input type="checkbox" id="f5"><label for="f5">Soie</label><span class="opt-count">2</span></div>
+                    <div class="filter-option"><input type="checkbox" id="f6"><label for="f6">Tissu brodé</label><span class="opt-count">4</span></div>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Style</div>
+                    <span class="badge-filter active">Tous</span>
+                    <span class="badge-filter">Classique</span>
+                    <span class="badge-filter">Moderne</span>
+                    <span class="badge-filter">Oriental</span>
+                    <span class="badge-filter">Minimaliste</span>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Disponibilité</div>
+                    <div class="filter-option"><input type="checkbox" id="fa1"><label for="fa1">Disponible</label></div>
+                    <div class="filter-option"><input type="checkbox" id="fa2"><label for="fa2">Sur commande</label></div>
+                    <div class="filter-option"><input type="checkbox" id="fa3"><label for="fa3">Nouveauté</label></div>
+                </div>
+                <div class="sidebar-wa-card">
+                    <p>Vous ne trouvez pas ce que vous cherchez ? Contactez-nous directement.</p>
+                    <a href="https://wa.me/22900000000?text=Bonjour%2C%20je%20cherche%20un%20produit%20sp%C3%A9cifique." target="_blank">
+                        <i class="fab fa-whatsapp"></i> Demander sur WA
+                    </a>
+                </div>
+            </aside>
+
+            <!-- PRODUITS -->
+            <div class="products-area">
+                <div class="results-bar">
+                    <div class="results-count"><strong id="visibleCount">20</strong> articles trouvés</div>
+                </div>
+
+                <!-- Bannière promo -->
+                <div class="promo-banner reveal">
+                    <div class="promo-text">
+                        <div class="promo-label">Offre spéciale</div>
+                        <h3>Collection Chambre Royale 2025</h3>
+                        <p>Ensemble complet : canapé capitonné + parure brodée + rideaux assortis — Prix sur devis</p>
+                    </div>
+                    <div class="promo-action">
+                        <a href="https://wa.me/22900000000?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20la%20Collection%20Chambre%20Royale%202025." target="_blank" class="btn-wa-promo">
+                            <i class="fab fa-whatsapp"></i> Réserver l'ensemble
+                        </a>
+                    </div>
+                </div>
+
+                <div class="products-grid-cat" id="productsGrid"></div>
+                <div class="no-results" id="noResults" style="display:none">
+                    <i class="fas fa-search"></i>
+                    <p>Aucun article ne correspond à votre recherche.</p>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn arrow"><i class="fas fa-chevron-left"></i></button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn arrow"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-mini">
+            <div class="footer-mini-brand">
+                <h3>ETS CASIM <span style="color:var(--primary-light)">&amp; FILS</span></h3>
+                <span>Matelasserie · Capitonnage · Garnissage</span>
+                <p>Artisans de l'ameublement intérieur au Bénin depuis plus de 20 ans.</p>
+            </div>
+            <div class="footer-mini-links">
+                <div>
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="catalogue.html">Catalogue</a></li>
+                        <li><a href="index.html#contact">Commande</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="https://wa.me/22900000000" target="_blank">+229 00 00 00 00</a></li>
+                        <li><a>Cotonou, Bénin</a></li>
+                        <li><a>Lun–Sam : 8h – 19h</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2025 ETS CASIM ET FILS — Tous droits réservés.</div>
+    </div>
+</footer>
+
+<!-- WA FLOAT -->
+<div class="wa-float">
+    <a href="https://wa.me/22900000000?text=Bonjour%20ETS%20CASIM%20ET%20FILS%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" class="wa-float-btn" title="Commander">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   BASE DE DONNÉES PRODUITS
+══════════════════════════════════════ */
+const WA_NUMBER = '22900000000';
+
+const PRODUCTS = [
+    /* ── DIVANS & SALONS ── */
+    { id:1,  cat:'divans',   badge:'custom', badgeLabel:'Sur mesure', name:'Divan Capitonné Royal',       sub:'Tissu velours · Garnissage haute densité',  img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80', tags:['Velours','Sur mesure','Salon'],      desc:"Un divan d'exception réalisé en velours premium avec capitonnage artisanal. Garnissage haute densité pour un confort inégalé. Disponible en plusieurs coloris.", specs:[{l:'Matière',v:'Velours premium'},{l:'Garnissage',v:'Mousse haute densité 35 kg/m³'},{l:'Dimensions',v:'Sur mesure'},{l:'Disponibilité',v:'Sur commande (3–5 jours)'}], price:'Devis sur demande' },
+    { id:2,  cat:'divans',   badge:'hot',    badgeLabel:'Populaire',   name:'Salon Marocain 7 Places',    sub:'Tissu brodé · Finition dorée',              img:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80', tags:['Brodé','Oriental','7 places'],       desc:"Salon marocain traditionnel avec broderies artisanales et finitions dorées. Assise confortable avec mousse bi-densité et tissu résistant aux taches.", specs:[{l:'Places',v:'7 personnes'},{l:'Matière',v:'Tissu jacquard brodé'},{l:'Finition',v:'Liseré doré'},{l:'Style',v:'Oriental'}], price:'Devis sur demande' },
+    { id:3,  cat:'divans',   badge:'new',    badgeLabel:'Nouveau',     name:'Canapé Angle Moderne',       sub:'Simili cuir noir · 5 places',               img:'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&q=80', tags:['Simili cuir','Moderne','Angle'],     desc:"Canapé d'angle contemporain en simili cuir de qualité supérieure. Design épuré, pieds chromés. Idéal pour les grands espaces.", specs:[{l:'Configuration',v:'Angle gauche ou droit'},{l:'Matière',v:'Simili cuir PU'},{l:'Couleur',v:'Noir, Marron, Gris'},{l:'Pieds',v:'Chromés'}], price:'Devis sur demande' },
+    { id:4,  cat:'divans',   badge:null,     badgeLabel:null,          name:'Divan Louis XVI Classique',  sub:'Velours beige · Pieds bois doré',           img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80', tags:['Classique','Velours','Bois doré'],   desc:"Divan de style Louis XVI revisité avec velours beige soyeux et pieds sculptés en bois doré. Une pièce de prestige pour un intérieur raffiné.", specs:[{l:'Style',v:'Louis XVI'},{l:'Matière',v:'Velours côtelé'},{l:'Pieds',v:'Bois de teck doré'},{l:'Places',v:'2 ou 3'}], price:'Devis sur demande' },
+    { id:5,  cat:'divans',   badge:'custom', badgeLabel:'Sur mesure',  name:'Banquette de Hall',          sub:'Lin naturel · Capitonnage boutonné',         img:'https://images.unsplash.com/photo-1549187774-b4e9b0445b41?w=800&q=80', tags:['Lin','Entrée','Boutonné'],           desc:"Banquette d'entrée avec capitonnage boutonné de style Chesterfield. En lin naturel, coloris personnalisables. Pieds chromés ou bois au choix.", specs:[{l:'Longueur',v:'Sur mesure (90–200 cm)'},{l:'Matière',v:'Lin naturel'},{l:'Style',v:'Chesterfield'},{l:'Pieds',v:'Chromés ou bois'}], price:'Devis sur demande' },
+    { id:6,  cat:'divans',   badge:null,     badgeLabel:null,          name:'Méridienne Élégance',        sub:'Tissu velours prune · Minimaliste',          img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80', tags:['Velours','Méridienne','Déco'],       desc:"Méridienne au design raffiné avec velours prune et contours dorés. Pièce maîtresse pour votre salon ou chambre principale.", specs:[{l:'Type',v:'Méridienne 1 place'},{l:'Matière',v:'Velours côtelé'},{l:'Couleur',v:'Prune, Vert sauge, Ocre'},{l:'Pieds',v:'Acier doré'}], price:'Devis sur demande' },
+
+    /* ── CANAPÉS DE CHAMBRE ── */
+    { id:7,  cat:'chambres', badge:'hot',    badgeLabel:'Populaire',   name:'Canapé Chambre Élégance',    sub:'Simili cuir · 2 ou 3 places',               img:'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&q=80', tags:['Simili cuir','Chambre','Compact'],   desc:"Canapé compact pour chambre à coucher, en simili cuir élégant. S'intègre parfaitement dans tous les espaces. Rembourrage ferme pour une assise optimale.", specs:[{l:'Places',v:'2 ou 3'},{l:'Matière',v:'Simili cuir'},{l:'Couleurs',v:'Blanc, Noir, Beige'},{l:'Hauteur assise',v:'45 cm'}], price:'Devis sur demande' },
+    { id:8,  cat:'chambres', badge:'new',    badgeLabel:'Nouveau',     name:'Bout de Lit Capitonné',      sub:'Velours gris perle · Tête basse',           img:'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80', tags:['Velours','Chambre','Bout de lit'],  desc:"Élégant bout de lit capitonné en velours gris perle. Finition impeccable, pieds en bois naturel. Sur mesure selon la largeur de votre literie.", specs:[{l:'Type',v:'Bout de lit'},{l:'Matière',v:'Velours doux'},{l:'Largeur',v:'Selon lit (90–200 cm)'},{l:'Pieds',v:'Bois naturel'}], price:'Devis sur demande' },
+    { id:9,  cat:'chambres', badge:'custom', badgeLabel:'Sur mesure',  name:'Banquette Ottomane',         sub:'Simili cuir blanc · Rangement intégré',     img:'https://images.unsplash.com/photo-1549187774-b4e9b0445b41?w=800&q=80', tags:['Simili cuir','Rangement','Blanc'],  desc:"Banquette ottomane multifonction avec coffre de rangement intégré. Parfaite en bout de lit ou en salon. Simili cuir résistant et facile à entretenir.", specs:[{l:'Rangement',v:'Coffre intégré 60L'},{l:'Matière',v:'Simili cuir PU'},{l:'Dimensions',v:'Sur mesure'},{l:'Pieds',v:'Bois teinté'}], price:'Devis sur demande' },
+    { id:10, cat:'chambres', badge:null,     badgeLabel:null,          name:'Fauteuil de Chambre',        sub:'Tissu chenille · Pivotant 360°',            img:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80', tags:['Chenille','Fauteuil','Pivotant'],   desc:"Fauteuil de chambre en tissu chenille doux au toucher. Base pivotante 360° chromée. Assise moelleuse et dossier enveloppant.", specs:[{l:'Type',v:'Fauteuil pivotant'},{l:'Matière',v:'Tissu chenille'},{l:'Base',v:'Pivotante 360° chromée'},{l:'Couleurs',v:'Multiples'}], price:'Devis sur demande' },
+    { id:11, cat:'chambres', badge:null,     badgeLabel:null,          name:'Canapé Lit 2 en 1',          sub:'Tissu lin · Convertible',                   img:'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&q=80', tags:['Lin','Convertible','Pratique'],     desc:"Canapé convertible en lit d'appoint, en tissu lin naturel. Mécanisme de conversion facile et silencieux. Idéal pour chambre d'amis.", specs:[{l:'Couchage',v:'1 personne'},{l:'Matière',v:'Lin naturel'},{l:'Mécanisme',v:'Convertible'},{l:'Dimensions couchage',v:'90×190 cm'}], price:'Devis sur demande' },
+
+    /* ── DRAPS & LITERIE ── */
+    { id:12, cat:'literie',  badge:'new',    badgeLabel:'Nouveau',     name:'Parure de Lit Prestige',     sub:'Coton égyptien · Toutes dimensions',        img:'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80', tags:['Coton','Luxe','Brodé'],             desc:"Parure de lit haut de gamme en coton égyptien 400 fils. Broderies sur les taies, finitions ourlet jour. Toucher soyeux incomparable.", specs:[{l:'Matière',v:'Coton égyptien 400 fils'},{l:'Contenu',v:'Drap plat + housse + 2 taies'},{l:'Dimensions',v:'160×200, 180×200, 200×200'},{l:'Entretien',v:'Lavable 60°C'}], price:'Devis sur demande' },
+    { id:13, cat:'literie',  badge:'hot',    badgeLabel:'Populaire',   name:'Couette Grand Luxe',         sub:'Garnissage microfibre · Toutes saisons',    img:'https://images.unsplash.com/photo-1558882224-dda166733046?w=800&q=80', tags:['Microfibre','Couette','Confort'],   desc:"Couette toutes saisons en garnissage microfibre ultra-doux. Enveloppe en microfibre satiné, piqûre barrettes. Légère et chaude.", specs:[{l:'Garnissage',v:'Microfibre 300g/m²'},{l:'Enveloppe',v:'Microfibre satiné'},{l:'Dimensions',v:'140×200 à 260×240'},{l:'Certification',v:'OEKO-TEX'}], price:'Devis sur demande' },
+    { id:14, cat:'literie',  badge:'custom', badgeLabel:'Sur mesure',  name:'Traversin Artisanal',        sub:'Coton · Garnissage fibres naturelles',      img:'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80', tags:['Coton','Naturel','Traversin'],      desc:"Traversin confectionné main en coton blanc avec garnissage en fibres naturelles. Ferme et soutenant. Longueur sur mesure.", specs:[{l:'Enveloppe',v:'Coton 100%'},{l:'Garnissage',v:'Fibres naturelles'},{l:'Fermeté',v:'Ferme à très ferme'},{l:'Longueur',v:'Sur mesure'}], price:'Devis sur demande' },
+    { id:15, cat:'literie',  badge:null,     badgeLabel:null,          name:'Parure Enfant Premium',      sub:'Coton doux · Motifs au choix',              img:'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&q=80', tags:['Coton','Enfant','Coloré'],          desc:"Parure de lit pour enfant en coton doux certifié. Motifs variés (animaux, géométriques, univers). Couleurs résistantes aux lavages.", specs:[{l:'Matière',v:'Coton 100% certifié'},{l:'Dimensions',v:'90×200 / 140×200'},{l:'Motifs',v:'Au choix'},{l:'Lavage',v:'40°C'}], price:'Devis sur demande' },
+    { id:16, cat:'literie',  badge:'new',    badgeLabel:'Nouveau',     name:'Oreiller Ergonomique',       sub:'Garnissage mémoire de forme',               img:'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80', tags:['Mémoire de forme','Ergonomique'],   desc:"Oreiller à mémoire de forme qui s'adapte parfaitement à la morphologie de chaque dormeur. Housse en bambou absorbante et fraîche.", specs:[{l:'Garnissage',v:'Mousse mémoire de forme'},{l:'Housse',v:'Bambou lavable'},{l:'Forme',v:'Cervicale ergonomique'},{l:'Dimensions',v:'50×70 / 60×60'}], price:'Devis sur demande' },
+
+    /* ── RIDEAUX & VOILAGES ── */
+    { id:17, cat:'rideaux',  badge:'new',    badgeLabel:'Nouveau',     name:'Rideaux Grand Luxe',         sub:'Velours, lin, soie · Sur mesure',           img:'https://images.unsplash.com/photo-1558882224-dda166733046?w=800&q=80', tags:['Velours','Luxe','Occultant'],       desc:"Rideaux grand luxe en velours épais avec doublure intégrale. Occultants et isolants. Finition plis flamands ou pinces à rideaux au choix.", specs:[{l:'Matière',v:'Velours 280g/m²'},{l:'Doublure',v:'Intégrale + thermique'},{l:'Finition',v:'Plis flamands ou pinces'},{l:'Hauteur',v:'Sur mesure jusqu\'à 320 cm'}], price:'Devis sur demande' },
+    { id:18, cat:'rideaux',  badge:'hot',    badgeLabel:'Populaire',   name:'Voilage Brodé Floral',       sub:'Organza · Broderies florales dorées',       img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80', tags:['Organza','Brodé','Léger'],          desc:"Voilage en organza de soie avec broderies florales dorées à la main. Laisse passer la lumière tout en habillant élégamment vos fenêtres.", specs:[{l:'Matière',v:'Organza de soie'},{l:'Broderies',v:'Florales dorées à la main'},{l:'Transparence',v:'Semi-transparent'},{l:'Largeur',v:'Sur mesure'}], price:'Devis sur demande' },
+    { id:19, cat:'rideaux',  badge:'custom', badgeLabel:'Sur mesure',  name:'Rideau Lin Naturel',         sub:'Lin épais · Naturel ou teint',              img:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80', tags:['Lin','Naturel','Minimaliste'],      desc:"Rideau en lin naturel épais, style scandinave et intemporel. Disponible en naturel brut ou teint dans plus de 20 coloris. Pose et finition incluses.", specs:[{l:'Matière',v:'Lin 100% naturel'},{l:'Grammage',v:'200g/m²'},{l:'Coloris',v:'Naturel ou 20+ teintes'},{l:'Pose',v:'Incluse sur demande'}], price:'Devis sur demande' },
+    { id:20, cat:'rideaux',  badge:null,     badgeLabel:null,          name:'Store Bateau Sur Mesure',    sub:'Coton épais · Mécanisme inclus',            img:'https://images.unsplash.com/photo-1558882224-dda166733046?w=800&q=80', tags:['Store','Coton','Pratique'],         desc:"Store bateau confectionné sur mesure en coton épais. Mécanisme de relevage inclus. Idéal pour cuisine, salle de bain ou chambre.", specs:[{l:'Type',v:'Store bateau'},{l:'Matière',v:'Coton épais'},{l:'Mécanisme',v:'Fourni et posé'},{l:'Dimensions',v:'Sur mesure'}], price:'Devis sur demande' },
+];
+
+/* ══════════════════════════════════════
+   ÉTAT
+══════════════════════════════════════ */
+let cart = JSON.parse(localStorage.getItem('casim_cart') || '[]');
+let currentCat  = 'all';
+let currentView = 'grid';
+let searchQuery = '';
+let sortMode    = 'default';
+let wishlist    = JSON.parse(localStorage.getItem('casim_wish') || '[]');
+
+/* ══════════════════════════════════════
+   RENDU GRILLE
+══════════════════════════════════════ */
+function getFiltered() {
+    let list = PRODUCTS;
+    if (currentCat !== 'all') list = list.filter(p => p.cat === currentCat);
+    if (searchQuery) list = list.filter(p =>
+        p.name.toLowerCase().includes(searchQuery) ||
+        p.sub.toLowerCase().includes(searchQuery) ||
+        p.tags.some(t => t.toLowerCase().includes(searchQuery))
+    );
+    if (sortMode === 'az') list = [...list].sort((a,b) => a.name.localeCompare(b.name));
+    if (sortMode === 'za') list = [...list].sort((a,b) => b.name.localeCompare(a.name));
+    return list;
+}
+
+function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    const noRes = document.getElementById('noResults');
+    const list = getFiltered();
+
+    document.getElementById('visibleCount').textContent = list.length;
+
+    if (list.length === 0) {
+        grid.innerHTML = '';
+        noRes.style.display = 'block';
+        return;
+    }
+    noRes.style.display = 'none';
+
+    grid.innerHTML = list.map(p => {
+        const inWish = wishlist.includes(p.id);
+        const badgeHTML = p.badge
+            ? `<div class="prod-badge-wrap"><span class="prod-badge ${p.badge}">${p.badgeLabel}</span></div>` : '';
+        return `
+        <div class="prod-card reveal" data-id="${p.id}">
+            ${badgeHTML}
+            <button class="wishlist-btn ${inWish ? 'active' : ''}" onclick="toggleWish(${p.id},this)" title="Coup de cœur">
+                <i class="fa${inWish ? 's' : 'r'} fa-heart"></i>
+            </button>
+            <div class="prod-image">
+                <img src="${p.img}" alt="${p.name}" loading="lazy">
+                <div class="prod-overlay">
+                    <button class="overlay-btn" onclick="openModal(${p.id})" title="Voir détail"><i class="fas fa-eye"></i></button>
+                    <button class="overlay-btn" onclick="addToCart(${p.id},this)" title="Ajouter au panier"><i class="fas fa-shopping-basket"></i></button>
+                    <button class="overlay-btn" onclick="orderWA(${p.id})" title="Commander sur WhatsApp"><i class="fab fa-whatsapp"></i></button>
+                </div>
+            </div>
+            <div class="prod-info">
+                <div class="prod-category">${catLabel(p.cat)}</div>
+                <div class="prod-name">${p.name}</div>
+                <div class="prod-desc">${p.sub}</div>
+                <div class="prod-tags">${p.tags.map(t => `<span class="prod-tag">${t}</span>`).join('')}</div>
+                <div class="prod-footer">
+                    <div class="prod-price">${p.price}<small>Devis gratuit</small></div>
+                    <button class="btn-add" onclick="addToCart(${p.id},this)">
+                        <i class="fas fa-plus"></i> Ajouter
+                    </button>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+
+    // Relancer le reveal observer
+    document.querySelectorAll('#productsGrid .reveal').forEach(el => revealObs.observe(el));
+    setView(currentView, false);
+}
+
+function catLabel(cat) {
+    const m = { divans:'Divans & Salons', chambres:'Canapé de Chambre', literie:'Draps & Literie', rideaux:'Rideaux & Voilages' };
+    return m[cat] || cat;
+}
+
+/* ══════════════════════════════════════
+   FILTRES
+══════════════════════════════════════ */
+function filterCat(btn, cat) {
+    currentCat = cat;
+    document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts();
+}
+
+function filterSearch() {
+    searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+    renderProducts();
+}
+
+function sortProducts() {
+    sortMode = document.getElementById('sortSelect').value;
+    renderProducts();
+}
+
+function setView(mode, rerender = true) {
+    currentView = mode;
+    const grid = document.getElementById('productsGrid');
+    document.getElementById('viewGrid').classList.toggle('active', mode === 'grid');
+    document.getElementById('viewList').classList.toggle('active', mode === 'list');
+    grid.classList.toggle('list-view', mode === 'list');
+}
+
+/* ══════════════════════════════════════
+   MODALE PRODUIT
+══════════════════════════════════════ */
+function openModal(id) {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById('modalImg').src = p.img;
+    document.getElementById('modalImg').alt = p.name;
+    document.getElementById('modalCat').textContent = catLabel(p.cat);
+    document.getElementById('modalName').textContent = p.name;
+    document.getElementById('modalDesc').textContent = p.desc;
+    document.getElementById('modalPrice').textContent = p.price;
+    document.getElementById('modalBadge').innerHTML = p.badge
+        ? `<span class="prod-badge ${p.badge}">${p.badgeLabel}</span>` : '';
+    document.getElementById('modalSpecs').innerHTML = p.specs.map(s =>
+        `<div class="spec-row"><span class="spec-label">${s.l}</span><span class="spec-value">${s.v}</span></div>`
+    ).join('');
+    document.getElementById('modalActions').innerHTML = `
+        <button class="btn-modal-add" onclick="addToCart(${p.id},this);closeModal()">
+            <i class="fas fa-shopping-basket"></i> Ajouter au panier
+        </button>
+        <a href="https://wa.me/${WA_NUMBER}?text=Bonjour%20ETS%20CASIM%20ET%20FILS%2C%20je%20souhaite%20commander%20%3A%20*${encodeURIComponent(p.name)}*%20(${encodeURIComponent(p.sub)}).%20Merci%20de%20me%20contacter%20pour%20le%20devis." target="_blank" class="btn-modal-wa">
+            <i class="fab fa-whatsapp"></i> Commander sur WhatsApp
+        </a>`;
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+}
+document.getElementById('modalClose').onclick = closeModal;
+document.getElementById('modalOverlay').onclick = function(e) { if (e.target === this) closeModal(); };
+
+/* ══════════════════════════════════════
+   COMMANDER SUR WA (direct)
+══════════════════════════════════════ */
+function orderWA(id) {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    const url = `https://wa.me/${WA_NUMBER}?text=Bonjour%20ETS%20CASIM%20ET%20FILS%2C%20je%20souhaite%20commander%20%3A%20*${encodeURIComponent(p.name)}*%20(${encodeURIComponent(p.sub)}).%20Merci%20de%20me%20contacter%20pour%20le%20devis.`;
+    window.open(url, '_blank');
+}
+
+/* ══════════════════════════════════════
+   WISHLIST
+══════════════════════════════════════ */
+function toggleWish(id, btn) {
+    if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(x => x !== id);
+        btn.classList.remove('active');
+        btn.innerHTML = '<i class="far fa-heart"></i>';
+        showToast('Retiré des coups de cœur');
+    } else {
+        wishlist.push(id);
+        btn.classList.add('active');
+        btn.innerHTML = '<i class="fas fa-heart"></i>';
+        showToast('Ajouté aux coups de cœur ❤');
+    }
+    localStorage.setItem('casim_wish', JSON.stringify(wishlist));
+}
+
+/* ══════════════════════════════════════
+   PANIER
+══════════════════════════════════════ */
+function saveCart() { localStorage.setItem('casim_cart', JSON.stringify(cart)); }
+
+function addToCart(id, triggerBtn) {
+    // Si id est un objet (appel depuis index avec les strings), on gère les deux cas
+    let name, sub, img;
+    if (typeof id === 'number') {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) return;
+        name = p.name; sub = p.sub; img = p.img;
+    } else {
+        // fallback string-based (hérité index)
+        name = id; sub = triggerBtn; img = sub;
+    }
+
+    const existing = cart.find(i => i.name === name);
+    if (existing) { existing.qty++; }
+    else { cart.push({ id: Date.now(), name, sub, img, qty:1, note:'' }); }
+    saveCart();
+    renderCart();
+    updateBadge();
+    showToast('« ' + name + ' » ajouté au panier !');
+
+    if (triggerBtn && typeof triggerBtn !== 'string') {
+        const orig = triggerBtn.innerHTML;
+        triggerBtn.classList.add('added');
+        triggerBtn.innerHTML = '<i class="fas fa-check"></i> Ajouté !';
+        setTimeout(() => { triggerBtn.classList.remove('added'); triggerBtn.innerHTML = orig; }, 1800);
+    }
+}
+
+function changeQty(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+    saveCart(); renderCart(); updateBadge();
+}
+function removeItem(id) { cart = cart.filter(i => i.id !== id); saveCart(); renderCart(); updateBadge(); }
+function clearCart() { if (!confirm('Vider tout le panier ?')) return; cart = []; saveCart(); renderCart(); updateBadge(); }
+function updateItemNote(id, val) { const item = cart.find(i => i.id === id); if (item) { item.note = val; saveCart(); } }
+
+function renderCart() {
+    const list = document.getElementById('cartItemsList');
+    const empty = document.getElementById('cartEmpty');
+    const foot = document.getElementById('cartFoot');
+    const countLbl = document.getElementById('cartCountLabel');
+    const footCnt = document.getElementById('footItemCount');
+    list.innerHTML = '';
+    if (cart.length === 0) { empty.style.display='flex'; foot.style.display='none'; countLbl.textContent='— 0 article'; return; }
+    empty.style.display='none'; foot.style.display='block';
+    const total = cart.reduce((s,i) => s+i.qty, 0);
+    countLbl.textContent = `— ${total} article${total>1?'s':''}`;
+    footCnt.textContent = total + ' article' + (total>1?'s':'');
+    cart.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'cart-item';
+        el.id = 'ci-' + item.id;
+        el.innerHTML = `
+            <img class="cart-item-img" src="${item.img}" alt="${item.name}">
+            <div class="cart-item-info">
+                <div class="cart-item-name">${item.name}</div>
+                <div class="cart-item-sub">${item.sub}</div>
+                <div class="cart-item-qty">
+                    <button class="qty-btn" onclick="changeQty(${item.id},-1)"><i class="fas fa-minus"></i></button>
+                    <span class="qty-val">${item.qty}</span>
+                    <button class="qty-btn" onclick="changeQty(${item.id},1)"><i class="fas fa-plus"></i></button>
+                </div>
+                <button class="cart-item-note-toggle" onclick="toggleItemNote(${item.id},this)">
+                    <i class="fas fa-pen"></i> ${item.note ? 'Modifier la note' : 'Ajouter une note'}
+                </button>
+                <div class="cart-item-note ${item.note?'open':''}" id="note-${item.id}">
+                    <textarea placeholder="Dimensions, couleur..." onchange="updateItemNote(${item.id},this.value)">${item.note||''}</textarea>
+                </div>
+            </div>
+            <button class="cart-item-remove" onclick="removeItem(${item.id})"><i class="fas fa-trash-alt"></i></button>`;
+        list.appendChild(el);
+    });
+}
+
+function toggleItemNote(id, btn) {
+    const zone = document.getElementById('note-' + id);
+    zone.classList.toggle('open');
+    btn.innerHTML = zone.classList.contains('open')
+        ? '<i class="fas fa-times"></i> Masquer'
+        : '<i class="fas fa-pen"></i> Ajouter une note';
+}
+
+function updateBadge() {
+    const badge = document.getElementById('cartBadge');
+    const total = cart.reduce((s,i) => s+i.qty, 0);
+    badge.textContent = total;
+    badge.classList.toggle('show', total > 0);
+}
+
+function openCart()  { document.getElementById('cartDrawer').classList.add('open'); document.getElementById('cartOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeCart() { document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open'); document.body.style.overflow=''; }
+
+document.getElementById('cartOpenBtn').addEventListener('click', openCart);
+document.getElementById('cartCloseBtn').addEventListener('click', closeCart);
+document.getElementById('cartOverlay').addEventListener('click', closeCart);
+document.getElementById('btnClearCart').addEventListener('click', clearCart);
+
+document.getElementById('btnSendCart').addEventListener('click', function() {
+    if (!cart.length) return;
+    const globalNote = document.getElementById('cartGlobalNote').value.trim();
+    let msg = 'Bonjour ETS CASIM ET FILS,%0A%0Aje souhaite passer la commande suivante :%0A%0A';
+    cart.forEach((item, idx) => {
+        msg += `${idx+1}. *${item.name}*%0A   - ${item.sub}%0A   - Quantité : ${item.qty}%0A`;
+        if (item.note) msg += `   - Note : ${encodeURIComponent(item.note)}%0A`;
+        msg += '%0A';
+    });
+    if (globalNote) msg += `📝 *Note générale :* ${encodeURIComponent(globalNote)}%0A%0A`;
+    msg += 'Merci de me contacter pour confirmer la commande et les détails.';
+    window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
+});
+
+/* ══════════════════════════════════════
+   TOAST
+══════════════════════════════════════ */
+let toastTimer;
+function showToast(msg) {
+    const toast = document.getElementById('cartToast');
+    document.getElementById('cartToastMsg').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+/* ══════════════════════════════════════
+   REVEAL
+══════════════════════════════════════ */
+const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach((e,i) => {
+        if (e.isIntersecting) {
+            setTimeout(() => e.target.classList.add('visible'), i * 70);
+            revealObs.unobserve(e.target);
+        }
+    });
+}, { threshold:0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ══════════════════════════════════════
+   HEADER
+══════════════════════════════════════ */
+window.addEventListener('scroll', () => {
+    document.getElementById('mainHeader').classList.toggle('scrolled', window.scrollY > 60);
+});
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+    document.getElementById('navMenu').classList.toggle('open');
+});
+
+/* ══════════════════════════════════════
+   COMPTEURS ONGLETS
+══════════════════════════════════════ */
+function updateTabCounts() {
+    const cats = ['divans','chambres','literie','rideaux'];
+    cats.forEach(c => {
+        const el = document.getElementById('cnt-' + c);
+        if (el) el.textContent = PRODUCTS.filter(p => p.cat === c).length;
+    });
+    const all = document.getElementById('cnt-all');
+    if (all) all.textContent = PRODUCTS.length;
+}
+
+/* ══════════════════════════════════════
+   INIT
+══════════════════════════════════════ */
+updateTabCounts();
+renderProducts();
+renderCart();
+updateBadge();
+</script>
+</body>
+</html>

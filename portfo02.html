@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BFF — About & Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+:root {
+  --bg:         #080614;
+  --bg2:        #110923;
+  --violet:     #7c3aed;
+  --violet-l:   #a855f7;
+  --magenta:    #c026d3;
+  --soft:       #c4b5fd;
+  --muted:      #6b5f8a;
+  --white:      #ffffff;
+  --font-title: 'Cormorant Garamond', Georgia, serif;
+  --font-body:  'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── SHARED COMPONENTS ── */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(124,58,237,0.12);
+  border: 1px solid rgba(124,58,237,0.30);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--soft);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.label-line { width: 20px; height: 1px; background: var(--violet-l); }
+
+.section-title {
+  font-family: var(--font-title);
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 16px;
+  color: var(--white);
+}
+.section-title .accent {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--violet-l) 0%, var(--magenta) 70%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124,58,237,0.30), transparent);
+  margin: 0;
+}
+
+/* ════════════════════════════
+   SECTION ABOUT
+   ════════════════════════════ */
+#about {
+  padding: 100px 5vw;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 50%, rgba(124,58,237,0.15) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 85% 20%, rgba(192,38,211,0.10) 0%, transparent 60%);
+  z-index: 0;
+}
+
+.about-inner {
+  position: relative; z-index: 2;
+  max-width: 1100px; margin: 0 auto;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 72px;
+}
+
+.about-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(124,58,237,0.18);
+  border-radius: 20px;
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.about-card:hover { border-color: rgba(124,58,237,0.40); }
+
+.about-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--violet), var(--magenta));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.about-card:hover::before { opacity: 1; }
+
+.card-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, rgba(124,58,237,0.25), rgba(192,38,211,0.20));
+  border: 1px solid rgba(124,58,237,0.30);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-family: var(--font-title);
+  font-size: 22px; font-weight: 700;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+
+.card-text {
+  font-size: 14px; line-height: 1.80;
+  color: rgba(255,255,255,0.55);
+  font-weight: 300;
+}
+.card-text em {
+  color: var(--soft);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.card-highlight {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: rgba(124,58,237,0.08);
+  border-left: 2px solid var(--violet);
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  color: var(--soft);
+  font-style: italic;
+}
+
+/* ── SKILLS ── */
+.skills-section { margin-top: 0; }
+
+.skills-title {
+  font-family: var(--font-title);
+  font-size: 28px; font-weight: 700;
+  color: var(--white);
+  margin-bottom: 32px;
+}
+.skills-title span {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--violet-l), var(--magenta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.skills-grid { display: flex; flex-direction: column; gap: 24px; }
+
+.category-label {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.category-label::after {
+  content: ''; flex: 1; height: 1px;
+  background: rgba(255,255,255,0.07);
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 30px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.02em;
+  transition: all 0.2s; cursor: default;
+}
+.tag-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: currentColor; opacity: 0.7; flex-shrink: 0;
+}
+
+.tag-data {
+  background: rgba(124,58,237,0.12);
+  border: 1px solid rgba(124,58,237,0.25);
+  color: var(--soft);
+}
+.tag-data:hover { background: rgba(124,58,237,0.22); border-color: rgba(168,85,247,0.5); }
+
+.tag-dev {
+  background: rgba(192,38,211,0.12);
+  border: 1px solid rgba(192,38,211,0.25);
+  color: #e879f9;
+}
+.tag-dev:hover { background: rgba(192,38,211,0.22); border-color: rgba(232,121,249,0.5); }
+
+.tag-design {
+  background: rgba(99,102,241,0.12);
+  border: 1px solid rgba(99,102,241,0.25);
+  color: #a5b4fc;
+}
+.tag-design:hover { background: rgba(99,102,241,0.22); border-color: rgba(165,180,252,0.5); }
+
+.tag-video {
+  background: rgba(236,72,153,0.10);
+  border: 1px solid rgba(236,72,153,0.22);
+  color: #f9a8d4;
+}
+.tag-video:hover { background: rgba(236,72,153,0.18); border-color: rgba(249,168,212,0.5); }
+
+/* ════════════════════════════
+   SECTION SERVICES
+   ════════════════════════════ */
+#services {
+  padding: 100px 5vw;
+  position: relative;
+  overflow: hidden;
+}
+
+.svc-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 55% 45% at 80% 60%, rgba(124,58,237,0.13) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 35% at 20% 20%, rgba(192,38,211,0.10) 0%, transparent 60%);
+  z-index: 0;
+}
+
+.svc-inner {
+  position: relative; z-index: 2;
+  max-width: 1100px; margin: 0 auto;
+}
+
+.section-sub {
+  font-size: 15px; font-weight: 300;
+  color: rgba(255,255,255,0.45);
+  max-width: 480px;
+  margin-bottom: 60px;
+  line-height: 1.8;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.svc-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(124,58,237,0.15);
+  border-radius: 24px;
+  padding: 36px 32px 28px;
+  position: relative;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform 0.3s, border-color 0.3s, background 0.3s;
+  cursor: default;
+}
+.svc-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(124,58,237,0.40);
+  background: rgba(255,255,255,0.055);
+}
+
+.svc-card::after {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.sc-1::after { background: radial-gradient(circle, rgba(124,58,237,0.18) 0%, transparent 70%); }
+.sc-2::after { background: radial-gradient(circle, rgba(192,38,211,0.16) 0%, transparent 70%); }
+.sc-3::after { background: radial-gradient(circle, rgba(99,102,241,0.16) 0%, transparent 70%); }
+.sc-4::after { background: radial-gradient(circle, rgba(236,72,153,0.14) 0%, transparent 70%); }
+.svc-card:hover::after { opacity: 1; }
+
+.card-top {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.icon-wrap {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+.iw-1 { background: linear-gradient(135deg,rgba(124,58,237,0.30),rgba(168,85,247,0.20)); border:1px solid rgba(124,58,237,0.30); }
+.iw-2 { background: linear-gradient(135deg,rgba(192,38,211,0.28),rgba(232,121,249,0.18)); border:1px solid rgba(192,38,211,0.30); }
+.iw-3 { background: linear-gradient(135deg,rgba(99,102,241,0.28),rgba(165,180,252,0.18)); border:1px solid rgba(99,102,241,0.30); }
+.iw-4 { background: linear-gradient(135deg,rgba(236,72,153,0.24),rgba(249,168,212,0.16)); border:1px solid rgba(236,72,153,0.28); }
+
+.card-num {
+  font-family: var(--font-title);
+  font-size: 48px; font-weight: 700;
+  color: rgba(255,255,255,0.05);
+  line-height: 1; letter-spacing: -2px;
+}
+
+.svc-title {
+  font-family: var(--font-title);
+  font-size: 24px; font-weight: 700;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.svc-desc {
+  font-size: 13px; font-weight: 300;
+  color: rgba(255,255,255,0.50);
+  line-height: 1.80; flex: 1;
+  margin-bottom: 20px;
+}
+.svc-desc em { color: var(--soft); font-style: normal; font-weight: 500; }
+
+.svc-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 24px;
+}
+.stag {
+  font-size: 11px; font-weight: 500;
+  padding: 4px 10px; border-radius: 20px;
+  color: rgba(255,255,255,0.55);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.card-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--font-body); font-size: 13px; font-weight: 600;
+  color: var(--white); text-decoration: none;
+  background: linear-gradient(135deg, var(--violet), var(--magenta));
+  padding: 10px 20px; border-radius: 30px;
+  border: none; cursor: pointer;
+  width: fit-content;
+  transition: opacity 0.2s, transform 0.2s;
+  letter-spacing: 0.02em;
+}
+.card-btn:hover { opacity: 0.85; transform: translateX(2px); }
+.btn-arrow { font-size: 12px; transition: transform 0.2s; display: inline-block; }
+.card-btn:hover .btn-arrow { transform: translateX(3px); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  .about-grid,
+  .cards-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  #about, #services { padding: 80px 20px; }
+  .about-grid { gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════
+     SECTION ABOUT
+     ══════════════════════════ -->
+<section id="about">
+  <div class="about-bg"></div>
+  <div class="about-inner">
+
+    <div class="section-label">
+      <span class="label-line"></span>
+      About Me
+    </div>
+
+    <h2 class="section-title">
+      Qui suis-je &amp;<br>
+      <span class="accent">Ce en quoi je crois</span>
+    </h2>
+
+    <div class="about-grid">
+
+      <div class="about-card">
+        <div class="card-icon">🧭</div>
+        <div class="card-title">Mon Histoire</div>
+        <p class="card-text">
+          Étudiant en <em>Master SIAD</em> (Systèmes d'Information et Aide à la Décision),
+          je suis passionné par l'intersection entre la <em>donnée</em>, le <em>design</em>
+          et le <em>code</em>. Cette triple compétence me permet d'aborder chaque projet
+          avec une vision complète — de l'analyse brute jusqu'au produit fini.
+          <br><br>
+          Autodidacte dans l'âme, j'ai construit mes compétences en développement web,
+          graphisme et montage vidéo en dehors des cours, poussé par une curiosité
+          insatiable pour créer des choses <em>utiles et belles</em>.
+        </p>
+        <div class="card-highlight">
+          « Transformer la complexité en clarté, les données en décisions. »
+        </div>
+      </div>
+
+      <div class="about-card">
+        <div class="card-icon">💡</div>
+        <div class="card-title">Ma Philosophie</div>
+        <p class="card-text">
+          Je crois que le <em>meilleur travail naît à la croisée des disciplines</em>.
+          Un bon analyste doit comprendre le design pour communiquer ses insights.
+          Un bon développeur doit penser données pour construire des outils pertinents.
+          <br><br>
+          Je m'impose toujours trois critères : que ce soit <em>rigoureux</em> dans le fond,
+          <em>élégant</em> dans la forme, et <em>impactant</em> pour l'utilisateur final.
+          Chaque projet est une opportunité d'apprendre quelque chose de nouveau et
+          de livrer quelque chose dont je suis fier.
+        </p>
+        <div class="card-highlight">
+          « Rigueur, élégance, impact — dans cet ordre. »
+        </div>
+      </div>
+
+    </div>
+
+    <div class="divider" style="margin-bottom:48px;"></div>
+
+    <div class="skills-section">
+      <h3 class="skills-title">Mes <span>Compétences</span></h3>
+      <div class="skills-grid">
+
+        <div class="skill-category">
+          <div class="category-label">Analyse de données &amp; BI</div>
+          <div class="tags">
+            <span class="tag tag-data"><span class="tag-dot"></span>Python</span>
+            <span class="tag tag-data"><span class="tag-dot"></span>R</span>
+            <span class="tag tag-data"><span class="tag-dot"></span>SQL</span>
+            <span class="tag tag-data"><span class="tag-dot"></span>Power BI</span>
+            <span class="tag tag-data"><span class="tag-dot"></span>Excel / VBA</span>
+            <span class="tag tag-data"><span class="tag-dot"></span>Statistiques</span>
+            <span class="tag tag-data"><span class="tag-dot"></span>Data Viz</span>
+            <span class="tag tag-data"><span class="tag-dot"></span>Machine Learning</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <div class="category-label">Développement Web</div>
+          <div class="tags">
+            <span class="tag tag-dev"><span class="tag-dot"></span>HTML / CSS</span>
+            <span class="tag tag-dev"><span class="tag-dot"></span>JavaScript</span>
+            <span class="tag tag-dev"><span class="tag-dot"></span>React</span>
+            <span class="tag tag-dev"><span class="tag-dot"></span>PHP</span>
+            <span class="tag tag-dev"><span class="tag-dot"></span>MySQL</span>
+            <span class="tag tag-dev"><span class="tag-dot"></span>WordPress</span>
+            <span class="tag tag-dev"><span class="tag-dot"></span>UI / UX Design</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <div class="category-label">Graphisme &amp; Design</div>
+          <div class="tags">
+            <span class="tag tag-design"><span class="tag-dot"></span>Canva</span>
+            <span class="tag tag-design"><span class="tag-dot"></span>Figma</span>
+            <span class="tag tag-design"><span class="tag-dot"></span>Photoshop</span>
+            <span class="tag tag-design"><span class="tag-dot"></span>Illustrator</span>
+            <span class="tag tag-design"><span class="tag-dot"></span>Affiches &amp; Flyers</span>
+            <span class="tag tag-design"><span class="tag-dot"></span>Identité visuelle</span>
+            <span class="tag tag-design"><span class="tag-dot"></span>Maquettage</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <div class="category-label">Vidéo &amp; Contenu</div>
+          <div class="tags">
+            <span class="tag tag-video"><span class="tag-dot"></span>CapCut</span>
+            <span class="tag tag-video"><span class="tag-dot"></span>Montage vidéo</span>
+            <span class="tag tag-video"><span class="tag-dot"></span>Storytelling</span>
+            <span class="tag tag-video"><span class="tag-dot"></span>Réseaux sociaux</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════
+     SECTION SERVICES
+     ══════════════════════════ -->
+<section id="services">
+  <div class="svc-bg"></div>
+  <div class="svc-inner">
+
+    <div class="section-label">
+      <span class="label-line"></span>
+      Services
+    </div>
+
+    <h2 class="section-title">
+      Ce que je peux<br>
+      <span class="accent">faire pour vous</span>
+    </h2>
+    <p class="section-sub">
+      De l'analyse à la communication visuelle, je propose des prestations
+      complètes pensées pour répondre à vos besoins concrets.
+    </p>
+
+    <div class="cards-grid">
+
+      <div class="svc-card sc-1">
+        <div class="card-top">
+          <div class="icon-wrap iw-1">📊</div>
+          <span class="card-num">01</span>
+        </div>
+        <div class="svc-title">Analyse de Données &amp; BI</div>
+        <p class="svc-desc">
+          Collecte, nettoyage et analyse de vos données pour en extraire des
+          <em>insights actionnables</em>. Création de dashboards interactifs
+          et de rapports clairs pour faciliter la <em>prise de décision</em>.
+        </p>
+        <div class="svc-tags">
+          <span class="stag">Python</span>
+          <span class="stag">Power BI</span>
+          <span class="stag">SQL</span>
+          <span class="stag">Excel</span>
+          <span class="stag">R</span>
+        </div>
+        <a href="#contact" class="card-btn">
+          Me contacter <span class="btn-arrow">→</span>
+        </a>
+      </div>
+
+      <div class="svc-card sc-2">
+        <div class="card-top">
+          <div class="icon-wrap iw-2">💻</div>
+          <span class="card-num">02</span>
+        </div>
+        <div class="svc-title">Développement Web</div>
+        <p class="svc-desc">
+          Conception et développement de <em>sites web modernes</em> et
+          responsives. De la landing page au site complet, avec une attention
+          particulière portée à l'<em>expérience utilisateur</em> et aux performances.
+        </p>
+        <div class="svc-tags">
+          <span class="stag">HTML/CSS</span>
+          <span class="stag">JavaScript</span>
+          <span class="stag">React</span>
+          <span class="stag">PHP</span>
+          <span class="stag">WordPress</span>
+        </div>
+        <a href="#contact" class="card-btn">
+          Me contacter <span class="btn-arrow">→</span>
+        </a>
+      </div>
+
+      <div class="svc-card sc-3">
+        <div class="card-top">
+          <div class="icon-wrap iw-3">🎨</div>
+          <span class="card-num">03</span>
+        </div>
+        <div class="svc-title">Design Graphique</div>
+        <p class="svc-desc">
+          Création d'<em>affiches, flyers, logos</em> et identités visuelles
+          percutantes. Maquettes UI/UX pour vos applications et sites. Un design
+          qui <em>communique, convainc et marque les esprits</em>.
+        </p>
+        <div class="svc-tags">
+          <span class="stag">Canva</span>
+          <span class="stag">Figma</span>
+          <span class="stag">Photoshop</span>
+          <span class="stag">Illustrator</span>
+        </div>
+        <a href="#contact" class="card-btn">
+          Me contacter <span class="btn-arrow">→</span>
+        </a>
+      </div>
+
+      <div class="svc-card sc-4">
+        <div class="card-top">
+          <div class="icon-wrap iw-4">🎬</div>
+          <span class="card-num">04</span>
+        </div>
+        <div class="svc-title">Montage Vidéo</div>
+        <p class="svc-desc">
+          Montage et editing de vidéos pour les <em>réseaux sociaux, événements
+          ou présentations</em>. Reels, courts-métrages, contenus marketing —
+          des vidéos qui <em>captivent et racontent une histoire</em>.
+        </p>
+        <div class="svc-tags">
+          <span class="stag">CapCut</span>
+          <span class="stag">Reels / TikTok</span>
+          <span class="stag">Storytelling</span>
+          <span class="stag">Motion</span>
+        </div>
+        <a href="#contact" class="card-btn">
+          Me contacter <span class="btn-arrow">→</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

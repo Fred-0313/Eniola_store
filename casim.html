@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saveurs Dakar - L'épicerie fine africaine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ═══════════════════════════════════════════
+           VARIABLES & RESET  (équivalent Css_index.css)
+        ═══════════════════════════════════════════ */
+        :root {
+            --primary:     #C8391A;   /* rouge épicé */
+            --primary-dark:#9E2912;
+            --secondary:   #F5A623;   /* orange doré */
+            --accent:      #2D6A4F;   /* vert feuille */
+            --dark:        #1A1208;
+            --grey:        #6B6B6B;
+            --light-grey:  #F4F4F0;
+            --white:       #FFFFFF;
+            --font-display:'Playfair Display', Georgia, serif;
+            --font-body:   'DM Sans', system-ui, sans-serif;
+            --radius:      8px;
+            --shadow:      0 4px 20px rgba(0,0,0,.10);
+            --transition:  .3s ease;
+        }
+
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            color: var(--dark);
+            background: var(--white);
+            line-height: 1.6;
+        }
+        img { display:block; max-width:100%; }
+        a  { text-decoration:none; color:inherit; }
+        ul { list-style:none; }
+
+        /* ─── GOOGLE FONTS INLINE IMPORT ─── */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+        /* ═══════════════════════════════════════════
+           REUSABLE UTILITIES
+        ═══════════════════════════════════════════ */
+        .container          { max-width:1200px; margin:0 auto; padding:0 20px; }
+        .section-title      { font-family:var(--font-display); font-size:clamp(1.6rem,3vw,2.2rem); text-align:center; margin-bottom:.5rem; color:var(--dark); }
+        .section-subtitle   { text-align:center; color:var(--grey); margin-bottom:2.5rem; font-size:.95rem; }
+        .text-center        { text-align:center; margin-top:2rem; }
+
+        /* Buttons */
+        .btn {
+            display:inline-block; padding:12px 28px; border-radius:var(--radius);
+            font-weight:600; font-size:.88rem; letter-spacing:.04em;
+            cursor:pointer; border:none; transition:var(--transition);
+        }
+        .btn-primary {
+            background:var(--primary); color:var(--white);
+        }
+        .btn-primary:hover { background:var(--primary-dark); transform:translateY(-2px); box-shadow:0 6px 18px rgba(200,57,26,.35); }
+        .btn-secondary {
+            background:transparent; color:var(--primary);
+            border:2px solid var(--primary); width:100%;
+        }
+        .btn-secondary:hover { background:var(--primary); color:var(--white); }
+        .btn-link { color:var(--primary); font-weight:600; font-size:.85rem; transition:var(--transition); }
+        .btn-link:hover { color:var(--primary-dark); text-decoration:underline; }
+        .btn-icon {
+            background:var(--white); border:none; width:38px; height:38px; border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            cursor:pointer; transition:var(--transition); color:var(--dark);
+        }
+        .btn-icon:hover { background:var(--primary); color:var(--white); transform:scale(1.1); }
+
+        /* ═══════════════════════════════════════════
+           HEADER  ← même structure que Eniola
+        ═══════════════════════════════════════════ */
+        .header {
+            position:sticky; top:0; z-index:1000;
+            background:var(--white);
+            box-shadow:0 2px 12px rgba(0,0,0,.08);
+        }
+        .header-content {
+            display:flex; align-items:center; justify-content:space-between;
+            padding:16px 0; gap:20px;
+        }
+
+        /* Logo */
+        .logo h1 {
+            font-family:var(--font-display); font-size:1.55rem;
+            font-weight:700; color:var(--dark);
+            letter-spacing:-.02em;
+        }
+        .logo h1 span { color:var(--primary); }
+
+        /* Nav */
+        .nav-menu ul { display:flex; gap:32px; }
+        .nav-menu a {
+            font-weight:500; font-size:.88rem; color:var(--grey);
+            position:relative; transition:color var(--transition);
+        }
+        .nav-menu a::after {
+            content:''; position:absolute; bottom:-4px; left:0;
+            width:0; height:2px; background:var(--primary);
+            transition:width var(--transition);
+        }
+        .nav-menu a:hover,
+        .nav-menu a.active { color:var(--primary); }
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after { width:100%; }
+
+        /* Header actions */
+        .header-actions { display:flex; align-items:center; gap:14px; }
+        .cart-btn  { position:relative; }
+        .cart-count {
+            position:absolute; top:-6px; right:-6px;
+            background:var(--primary); color:var(--white);
+            font-size:.6rem; font-weight:700; width:18px; height:18px;
+            border-radius:50%; display:flex; align-items:center; justify-content:center;
+        }
+        .mobile-menu-btn {
+            display:none; background:none; border:none;
+            font-size:1.3rem; cursor:pointer; color:var(--dark);
+        }
+
+        /* ═══════════════════════════════════════════
+           HERO BANNER  ← même logique slider
+        ═══════════════════════════════════════════ */
+        .hero-banner {
+            position:relative; height:88vh; min-height:520px; overflow:hidden;
+        }
+        .hero-slider { position:absolute; inset:0; }
+        .slide {
+            position:absolute; inset:0;
+            background-size:cover; background-position:center;
+            opacity:0; transition:opacity 1.2s ease;
+        }
+        .slide.active { opacity:1; }
+        .hero-overlay {
+            position:absolute; inset:0;
+            background:linear-gradient(135deg, rgba(26,18,8,.78) 0%, rgba(26,18,8,.35) 100%);
+        }
+        .hero-content {
+            position:relative; z-index:2; height:100%;
+            display:flex; align-items:center;
+        }
+        .hero-content .container { width:100%; }
+        .hero-title {
+            font-family:var(--font-display);
+            font-size:clamp(2.2rem,5vw,4rem);
+            color:var(--white); line-height:1.15;
+            margin-bottom:1rem; max-width:640px;
+        }
+        .hero-title em { font-style:italic; color:var(--secondary); }
+        .hero-subtitle {
+            color:rgba(255,255,255,.8); font-size:1.05rem;
+            max-width:480px; margin-bottom:2rem; font-weight:300;
+        }
+        /* Slider dots */
+        .slider-dots {
+            position:absolute; bottom:28px; left:50%;
+            transform:translateX(-50%); z-index:5;
+            display:flex; gap:8px;
+        }
+        .slider-dot {
+            width:8px; height:8px; border-radius:50%;
+            background:rgba(255,255,255,.4); cursor:pointer;
+            transition:var(--transition); border:none;
+        }
+        .slider-dot.active { background:var(--secondary); transform:scale(1.3); }
+
+        /* ═══════════════════════════════════════════
+           CATEGORIES SECTION  ← même grid 4 colonnes
+        ═══════════════════════════════════════════ */
+        .categories-section { padding:70px 0; background:var(--light-grey); }
+        .categories-grid {
+            display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+        }
+        .category-card {
+            background:var(--white); border-radius:12px;
+            padding:32px 20px; text-align:center;
+            box-shadow:var(--shadow);
+            transition:transform var(--transition), box-shadow var(--transition);
+        }
+        .category-card:hover { transform:translateY(-6px); box-shadow:0 12px 32px rgba(0,0,0,.12); }
+        .category-icon {
+            width:64px; height:64px; border-radius:50%;
+            background:linear-gradient(135deg, var(--primary), var(--secondary));
+            display:flex; align-items:center; justify-content:center;
+            margin:0 auto 1rem; font-size:1.4rem; color:var(--white);
+        }
+        .category-card h3 { font-family:var(--font-display); font-size:1.1rem; margin-bottom:.3rem; }
+        .category-card p  { color:var(--grey); font-size:.82rem; margin-bottom:1rem; }
+
+        /* ═══════════════════════════════════════════
+           FEATURED PRODUCTS  ← même grid 4 cartes
+        ═══════════════════════════════════════════ */
+        .featured-products { padding:70px 0; }
+        .products-grid {
+            display:grid; grid-template-columns:repeat(4,1fr); gap:22px;
+            margin-bottom:2.5rem;
+        }
+        .product-card {
+            background:var(--white); border-radius:12px; overflow:hidden;
+            box-shadow:var(--shadow); position:relative;
+            transition:transform var(--transition), box-shadow var(--transition);
+        }
+        .product-card:hover { transform:translateY(-5px); box-shadow:0 14px 36px rgba(0,0,0,.13); }
+        .product-badge {
+            position:absolute; top:12px; left:12px; z-index:2;
+            background:var(--primary); color:var(--white);
+            font-size:.68rem; font-weight:700; padding:4px 10px;
+            border-radius:20px; letter-spacing:.04em;
+        }
+        .product-badge.hot { background:var(--accent); }
+        .product-image { position:relative; overflow:hidden; aspect-ratio:1/1; }
+        .product-image img {
+            width:100%; height:100%; object-fit:cover;
+            transition:transform .5s ease;
+        }
+        .product-card:hover .product-image img { transform:scale(1.08); }
+        .product-overlay {
+            position:absolute; inset:0;
+            background:rgba(26,18,8,.35);
+            display:flex; align-items:center; justify-content:center; gap:10px;
+            opacity:0; transition:opacity var(--transition);
+        }
+        .product-card:hover .product-overlay { opacity:1; }
+        .product-info { padding:16px; }
+        .product-info h3 { font-size:.95rem; font-weight:600; margin-bottom:.5rem; }
+        .product-price    { font-weight:700; color:var(--primary); font-size:1rem; margin-bottom:.9rem; }
+        .old-price { text-decoration:line-through; color:var(--grey); font-size:.85rem; margin-right:6px; font-weight:400; }
+        .new-price { color:var(--primary); }
+        .btn-add-cart { padding:9px 0; font-size:.8rem; }
+
+        /* ═══════════════════════════════════════════
+           NEW ARRIVALS BANNER  ← même layout
+        ═══════════════════════════════════════════ */
+        .new-arrivals {
+            padding:70px 0;
+            background:linear-gradient(135deg, #1A1208 0%, #2D1A0A 100%);
+            color:var(--white);
+        }
+        .new-arrivals .section-title { color:var(--white); }
+        .new-arrivals .section-subtitle { color:rgba(255,255,255,.65); }
+        .arrivals-content { margin-top:1rem; }
+        .arrival-banner {
+            position:relative; border-radius:16px; overflow:hidden;
+            max-height:380px;
+        }
+        .arrival-banner img { width:100%; height:380px; object-fit:cover; filter:brightness(.65); }
+        .arrival-info {
+            position:absolute; bottom:0; left:0; right:0;
+            padding:28px 36px;
+            background:linear-gradient(to top, rgba(26,18,8,.92), transparent);
+        }
+        .arrival-info h3 { font-family:var(--font-display); font-size:1.5rem; color:var(--white); margin-bottom:.4rem; }
+        .arrival-info p  { color:rgba(255,255,255,.75); font-size:.88rem; margin-bottom:1.1rem; }
+
+        /* ═══════════════════════════════════════════
+           WHY CHOOSE US  ← même features grid
+        ═══════════════════════════════════════════ */
+        .why-choose-us { padding:70px 0; background:var(--light-grey); }
+        .features-grid {
+            display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+        }
+        .feature-card {
+            background:var(--white); border-radius:12px;
+            padding:28px 20px; text-align:center;
+            box-shadow:var(--shadow);
+            transition:transform var(--transition);
+        }
+        .feature-card:hover { transform:translateY(-4px); }
+        .feature-icon {
+            width:56px; height:56px; border-radius:50%;
+            background:rgba(200,57,26,.1);
+            display:flex; align-items:center; justify-content:center;
+            margin:0 auto 1rem; font-size:1.3rem; color:var(--primary);
+        }
+        .feature-card h3 { font-size:1rem; font-weight:600; margin-bottom:.5rem; }
+        .feature-card p  { color:var(--grey); font-size:.82rem; line-height:1.65; }
+
+        /* ═══════════════════════════════════════════
+           FOOTER  ← même 4 colonnes
+        ═══════════════════════════════════════════ */
+        .footer { background:#111; color:rgba(255,255,255,.75); padding:60px 0 0; }
+        .footer-content { display:grid; grid-template-columns:2fr 1fr 1fr 1.4fr; gap:40px; padding-bottom:40px; }
+        .footer-column h3 { font-family:var(--font-display); font-size:1.3rem; color:var(--white); margin-bottom:1rem; }
+        .footer-column h4 { font-size:.88rem; font-weight:700; color:var(--white); margin-bottom:1rem; letter-spacing:.06em; text-transform:uppercase; }
+        .footer-column p  { font-size:.84rem; line-height:1.75; }
+        .footer-column ul { display:flex; flex-direction:column; gap:8px; }
+        .footer-column ul a { font-size:.84rem; transition:color var(--transition); }
+        .footer-column ul a:hover { color:var(--secondary); }
+        .social-links { display:flex; gap:10px; margin-top:1.2rem; }
+        .social-links a {
+            width:36px; height:36px; border-radius:50%;
+            background:rgba(255,255,255,.08);
+            display:flex; align-items:center; justify-content:center;
+            transition:var(--transition);
+        }
+        .social-links a:hover { background:var(--primary); }
+        .contact-info li { display:flex; align-items:flex-start; gap:10px; font-size:.84rem; margin-bottom:8px; }
+        .contact-info i  { color:var(--primary); margin-top:3px; flex-shrink:0; }
+        .payment-methods { margin-top:1.2rem; }
+        .payment-methods span { font-size:.78rem; display:block; margin-bottom:.5rem; opacity:.6; }
+        .payment-icons { display:flex; gap:8px; flex-wrap:wrap; }
+        .payment-badge {
+            background:rgba(255,255,255,.1); padding:4px 10px;
+            border-radius:4px; font-size:.7rem; font-weight:700; color:var(--white);
+        }
+        .footer-bottom {
+            border-top:1px solid rgba(255,255,255,.08);
+            padding:18px 0; text-align:center;
+            font-size:.78rem; opacity:.5;
+        }
+
+        /* ═══════════════════════════════════════════
+           RESPONSIVE  ← mêmes breakpoints
+        ═══════════════════════════════════════════ */
+        @media (max-width: 1024px) {
+            .categories-grid,
+            .products-grid,
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-content { grid-template-columns: 1fr 1fr; gap:30px; }
+        }
+        @media (max-width: 768px) {
+            .nav-menu { display:none; }
+            .nav-menu.open {
+                display:block; position:absolute; top:100%; left:0; right:0;
+                background:var(--white); box-shadow:var(--shadow); padding:20px;
+            }
+            .nav-menu.open ul { flex-direction:column; gap:16px; }
+            .mobile-menu-btn { display:block; }
+            .hero-banner { height:70vh; }
+            .categories-grid,
+            .products-grid,
+            .features-grid { grid-template-columns: 1fr 1fr; gap:14px; }
+            .footer-content { grid-template-columns: 1fr; gap:24px; }
+        }
+        @media (max-width: 480px) {
+            .categories-grid,
+            .products-grid,
+            .features-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══ HEADER ═══ (même structure) -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+
+                <div class="logo">
+                    <h1>Saveurs <span>Dakar</span></h1>
+                </div>
+
+                <nav class="nav-menu" id="navMenu">
+                    <ul>
+                        <li><a href="index.html" class="active">Accueil</a></li>
+                        <li><a href="boutique.html">Boutique</a></li>
+                        <li><a href="pages/a-propos.html">À propos</a></li>
+                        <li><a href="pages/contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <a href="pages/connexion.html" class="icon-btn">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <a href="pages/panier.html" class="icon-btn cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══ HERO BANNER avec défilement d'images ═══ (même logique) -->
+    <section class="hero-banner">
+        <div class="hero-slider">
+            <div class="slide active"
+                style="background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600')">
+            </div>
+            <div class="slide"
+                style="background-image:url('https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1600')">
+            </div>
+            <div class="slide"
+                style="background-image:url('https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=1600')">
+            </div>
+            <div class="slide"
+                style="background-image:url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600')">
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="container">
+                <h2 class="hero-title">L'épicerie fine<br><em>d'Afrique de l'Ouest</em></h2>
+                <p class="hero-subtitle">Épices authentiques, huiles rares, condiments traditionnels et spécialités culinaires du continent</p>
+                <a href="boutique.html" class="btn btn-primary">Découvrir la boutique</a>
+            </div>
+        </div>
+        <div class="slider-dots" id="sliderDots"></div>
+    </section>
+
+    <!-- ═══ CATÉGORIES ═══ (même grid 4 colonnes) -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Nos Catégories</h2>
+            <div class="categories-grid">
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-pepper-hot"></i>
+                    </div>
+                    <h3>Épices & Herbes</h3>
+                    <p>Bouquets et mélanges maison</p>
+                    <a href="boutique.html?cat=epices" class="btn-link">Voir plus</a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Huiles & Beurres</h3>
+                    <p>Karité, argan, palme rouge</p>
+                    <a href="boutique.html?cat=huiles" class="btn-link">Voir plus</a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-mortar-pestle"></i>
+                    </div>
+                    <h3>Condiments</h3>
+                    <p>Sauces, pastes et fermentés</p>
+                    <a href="boutique.html?cat=condiments" class="btn-link">Voir plus</a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-cookie-bite"></i>
+                    </div>
+                    <h3>Coffrets Cadeaux</h3>
+                    <p>Sélections thématiques</p>
+                    <a href="boutique.html?cat=coffrets" class="btn-link">Voir plus</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ PRODUITS VEDETTES ═══ (même grid 4 cartes) -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Produits Vedettes</h2>
+            <div class="products-grid">
+
+                <!-- Produit 1 -->
+                <div class="product-card">
+                    <div class="product-badge">Nouveau</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=500"
+                            alt="Mélange Yassa">
+                        <div class="product-overlay">
+                            <button class="btn-icon"><i class="fas fa-heart"></i></button>
+                            <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Mélange Yassa Premium</h3>
+                        <div class="product-price">4 500 FCFA</div>
+                        <button class="btn btn-secondary btn-add-cart">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <!-- Produit 2 -->
+                <div class="product-card">
+                    <div class="product-badge hot">Populaire</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500"
+                            alt="Huile de Palme">
+                        <div class="product-overlay">
+                            <button class="btn-icon"><i class="fas fa-heart"></i></button>
+                            <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Huile de Palme Rouge Bio</h3>
+                        <div class="product-price">7 200 FCFA</div>
+                        <button class="btn btn-secondary btn-add-cart">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <!-- Produit 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500"
+                            alt="Piments séchés">
+                        <div class="product-overlay">
+                            <button class="btn-icon"><i class="fas fa-heart"></i></button>
+                            <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Piments Séchés Assortis</h3>
+                        <div class="product-price">3 800 FCFA</div>
+                        <button class="btn btn-secondary btn-add-cart">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <!-- Produit 4 -->
+                <div class="product-card">
+                    <div class="product-badge">-15%</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1615485500704-8e990f9900f7?w=500"
+                            alt="Beurre de karité">
+                        <div class="product-overlay">
+                            <button class="btn-icon"><i class="fas fa-heart"></i></button>
+                            <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Beurre de Karité Pur</h3>
+                        <div class="product-price">
+                            <span class="old-price">9 000 FCFA</span>
+                            <span class="new-price">7 650 FCFA</span>
+                        </div>
+                        <button class="btn btn-secondary btn-add-cart">Ajouter au panier</button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="text-center">
+                <a href="boutique.html" class="btn btn-primary">Voir tous les produits</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ NOUVEAUTÉS & STOCKS ═══ (même banner layout) -->
+    <section class="new-arrivals">
+        <div class="container">
+            <h2 class="section-title">Nouveautés et Stocks à venir</h2>
+            <p class="section-subtitle">Découvrez nos prochaines arrivées et réservez vos articles préférés</p>
+            <div class="arrivals-content">
+                <div class="arrival-banner">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200" alt="Nouveautés">
+                    <div class="arrival-info">
+                        <h3>Coffret Saveurs du Sahel</h3>
+                        <p>Arrivée prévue dans 4 jours</p>
+                        <button class="btn btn-primary">Me notifier</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ POURQUOI NOUS CHOISIR ═══ (même 4 features) -->
+    <section class="why-choose-us">
+        <div class="container">
+            <h2 class="section-title">Pourquoi Saveurs Dakar ?</h2>
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Livraison Rapide</h3>
+                    <p>Livraison à domicile à Cotonou sous 24h après confirmation</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Paiement Sécurisé</h3>
+                    <p>MTN Money, Moov Money, Celtiis — Transactions 100 % sécurisées</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Produits Authentiques</h3>
+                    <p>Directement sourcés auprès des producteurs locaux certifiés</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Support Client</h3>
+                    <p>Conseils culinaires et assistance disponibles 7j/7</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ (même 4 colonnes) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+
+                <div class="footer-column">
+                    <h3>Saveurs Dakar</h3>
+                    <p>Votre épicerie fine africaine au Bénin. Redécouvrez les saveurs authentiques d'Afrique de l'Ouest.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="boutique.html">Boutique</a></li>
+                        <li><a href="pages/a-propos.html">À propos</a></li>
+                        <li><a href="pages/contact.html">Contact</a></li>
+                        <li><a href="pages/compte.html">Mon compte</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Catégories</h4>
+                    <ul>
+                        <li><a href="boutique.html?cat=epices">Épices & Herbes</a></li>
+                        <li><a href="boutique.html?cat=huiles">Huiles & Beurres</a></li>
+                        <li><a href="boutique.html?cat=condiments">Condiments</a></li>
+                        <li><a href="boutique.html?cat=coffrets">Coffrets Cadeaux</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Cotonou, Bénin</li>
+                        <li><i class="fas fa-phone"></i> +229 XX XX XX XX</li>
+                        <li><i class="fas fa-envelope"></i> contact@saveursdakar.bj</li>
+                    </ul>
+                    <div class="payment-methods">
+                        <span>Paiement accepté :</span>
+                        <div class="payment-icons">
+                            <span class="payment-badge">MTN</span>
+                            <span class="payment-badge">Moov</span>
+                            <span class="payment-badge">Celtiis</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Saveurs Dakar. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══ JS INLINE ═══ (équivalent Js_index.js) -->
+    <script>
+        /* ─ Mobile menu toggle ─ */
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu       = document.getElementById('navMenu');
+        mobileMenuBtn.addEventListener('click', () => navMenu.classList.toggle('open'));
+
+        /* ─ Hero slider ─ */
+        const slides     = document.querySelectorAll('.slide');
+        const dotsWrap   = document.getElementById('sliderDots');
+        let   current    = 0;
+
+        // Build dots
+        slides.forEach((_, i) => {
+            const d = document.createElement('button');
+            d.className = 'slider-dot' + (i === 0 ? ' active' : '');
+            d.addEventListener('click', () => goTo(i));
+            dotsWrap.appendChild(d);
+        });
+
+        function goTo(idx) {
+            slides[current].classList.remove('active');
+            dotsWrap.children[current].classList.remove('active');
+            current = idx;
+            slides[current].classList.add('active');
+            dotsWrap.children[current].classList.add('active');
+        }
+
+        const autoSlide = setInterval(() => goTo((current + 1) % slides.length), 5000);
+
+        /* ─ Panier (compteur simple) ─ */
+        const cartCount = document.querySelector('.cart-count');
+        let   count     = 0;
+
+        document.querySelectorAll('.btn-add-cart').forEach(btn => {
+            btn.addEventListener('click', function () {
+                count++;
+                cartCount.textContent = count;
+                this.textContent = '✓ Ajouté';
+                this.style.background = '#2D6A4F';
+                this.style.color      = '#fff';
+                setTimeout(() => {
+                    this.textContent = 'Ajouter au panier';
+                    this.style.background = '';
+                    this.style.color      = '';
+                }, 1500);
+            });
+        });
+
+        /* ─ Notification "Me notifier" ─ */
+        document.querySelector('.arrival-info .btn').addEventListener('click', function () {
+            this.textContent = '✓ Vous serez notifié !';
+            this.style.background = '#2D6A4F';
+            setTimeout(() => {
+                this.textContent  = 'Me notifier';
+                this.style.background = '';
+            }, 3000);
+        });
+
+        /* ─ Favoris ─ */
+        document.querySelectorAll('.btn-icon .fa-heart').forEach(icon => {
+            icon.parentElement.addEventListener('click', function () {
+                this.classList.toggle('active-fav');
+                const i = this.querySelector('i');
+                i.style.color = this.classList.contains('active-fav') ? '#C8391A' : '';
+            });
+        });
+    </script>
+
+</body>
+</html>

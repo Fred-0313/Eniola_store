@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique - Eniola Store</title>
+    <link rel="stylesheet" href="CSS/Css_index.css">
+    <link rel="stylesheet" href="CSS/boutique.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="../index.html">
+                        <h1>Eniola <span>Store</span></h1>
+                    </a>
+                </div>
+
+                <nav class="nav-menu" id="navMenu">
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="boutique.html" class="active">Boutique</a></li>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <a href="connexion.html" class="icon-btn">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <a href="panier.html" class="icon-btn cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Accueil</a>
+            <span>/</span>
+            <span>Boutique</span>
+        </div>
+    </div>
+
+    <!-- Page Boutique -->
+    <section class="shop-section">
+        <div class="container">
+            <div class="shop-header">
+                <h1>Notre Boutique</h1>
+                <p>Découvrez tous nos produits</p>
+            </div>
+
+            <div class="shop-container">
+                <!-- Sidebar Filtres -->
+                <aside class="shop-sidebar">
+                    <div class="filter-toggle" id="filterToggle">
+                        <i class="fas fa-filter"></i> Filtres
+                    </div>
+
+                    <div class="filters" id="filters">
+                        <!-- Recherche -->
+                        <div class="filter-group">
+                            <h3>Rechercher</h3>
+                            <div class="search-box">
+                                <input type="text" id="searchInput" placeholder="Rechercher un produit...">
+                                <i class="fas fa-search"></i>
+                            </div>
+                        </div>
+
+                        <!-- Catégories -->
+                        <div class="filter-group">
+                            <h3>Catégories</h3>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="checkbox" name="category" value="all" checked>
+                                    <span>Tous les produits</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="category" value="vetements">
+                                    <span>Vêtements</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="category" value="pagnes">
+                                    <span>Pagnes</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="category" value="chaussures">
+                                    <span>Chaussures</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="category" value="accessoires">
+                                    <span>Accessoires</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Prix -->
+                        <div class="filter-group">
+                            <h3>Prix (FCFA)</h3>
+                            <div class="price-range">
+                                <input type="number" id="minPrice" placeholder="Min" value="0">
+                                <span>-</span>
+                                <input type="number" id="maxPrice" placeholder="Max" value="100000">
+                            </div>
+                            <input type="range" id="priceSlider" min="0" max="100000" value="100000" step="1000">
+                            <div class="price-display">
+                                <span>0 FCFA</span>
+                                <span id="maxPriceDisplay">100,000 FCFA</span>
+                            </div>
+                        </div>
+
+                        <!-- Taille -->
+                        <div class="filter-group">
+                            <h3>Taille</h3>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="checkbox" name="size" value="S">
+                                    <span>S</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="size" value="M">
+                                    <span>M</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="size" value="L">
+                                    <span>L</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="size" value="XL">
+                                    <span>XL</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="size" value="XXL">
+                                    <span>XXL</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Couleur -->
+                        <div class="filter-group">
+                            <h3>Couleur</h3>
+                            <div class="color-options">
+                                <label class="color-option" style="background: #000;">
+                                    <input type="checkbox" name="color" value="noir">
+                                    <span class="checkmark"></span>
+                                </label>
+                                <label class="color-option" style="background: #fff; border: 1px solid #ddd;">
+                                    <input type="checkbox" name="color" value="blanc">
+                                    <span class="checkmark"></span>
+                                </label>
+                                <label class="color-option" style="background: #ef4444;">
+                                    <input type="checkbox" name="color" value="rouge">
+                                    <span class="checkmark"></span>
+                                </label>
+                                <label class="color-option" style="background: #3b82f6;">
+                                    <input type="checkbox" name="color" value="bleu">
+                                    <span class="checkmark"></span>
+                                </label>
+                                <label class="color-option" style="background: #10b981;">
+                                    <input type="checkbox" name="color" value="vert">
+                                    <span class="checkmark"></span>
+                                </label>
+                                <label class="color-option" style="background: #f59e0b;">
+                                    <input type="checkbox" name="color" value="jaune">
+                                    <span class="checkmark"></span>
+                                </label>
+                                <label class="color-option" style="background: #8b5cf6;">
+                                    <input type="checkbox" name="color" value="violet">
+                                    <span class="checkmark"></span>
+                                </label>
+                                <label class="color-option" style="background: #ec4899;">
+                                    <input type="checkbox" name="color" value="rose">
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Disponibilité -->
+                        <div class="filter-group">
+                            <h3>Disponibilité</h3>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="radio" name="stock" value="all" checked>
+                                    <span>Tous</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="stock" value="in-stock">
+                                    <span>En stock</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="stock" value="coming-soon">
+                                    <span>À venir</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary btn-reset-filters">
+                            <i class="fas fa-redo"></i> Réinitialiser
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Zone des produits -->
+                <div class="shop-content">
+                    <!-- Barre d'outils -->
+                    <div class="shop-toolbar">
+                        <div class="results-count">
+                            <span id="resultsCount">Affichage de 1-12 sur 48 produits</span>
+                        </div>
+
+                        <div class="shop-controls">
+                            <div class="view-mode">
+                                <button class="view-btn active" data-view="grid">
+                                    <i class="fas fa-th"></i>
+                                </button>
+                                <button class="view-btn" data-view="list">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+
+                            <select id="sortBy" class="sort-select">
+                                <option value="default">Trier par défaut</option>
+                                <option value="name-asc">Nom (A-Z)</option>
+                                <option value="name-desc">Nom (Z-A)</option>
+                                <option value="price-asc">Prix croissant</option>
+                                <option value="price-desc">Prix décroissant</option>
+                                <option value="newest">Plus récent</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Grille de produits -->
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Les produits seront générés dynamiquement par JavaScript -->
+                    </div>
+
+                    <!-- Message si aucun résultat -->
+                    <div class="no-results" id="noResults" style="display: none;">
+                        <i class="fas fa-search"></i>
+                        <h3>Aucun produit trouvé</h3>
+                        <p>Essayez de modifier vos filtres</p>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination" id="pagination">
+                        <button class="page-btn" id="prevPage">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="page-numbers" id="pageNumbers">
+                            <!-- Numéros de page générés dynamiquement -->
+                        </div>
+                        <button class="page-btn" id="nextPage">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Eniola Store</h3>
+                    <p>Votre destination mode au Bénin. Portez la différence avec style et élégance.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="boutique.html">Boutique</a></li>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="compte.html">Mon compte</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Catégories</h4>
+                    <ul>
+                        <li><a href="boutique.html?cat=vetements">Vêtements</a></li>
+                        <li><a href="boutique.html?cat=pagnes">Pagnes</a></li>
+                        <li><a href="boutique.html?cat=chaussures">Chaussures</a></li>
+                        <li><a href="boutique.html?cat=accessoires">Accessoires</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Cotonou, Bénin</li>
+                        <li><i class="fas fa-phone"></i> +229 XX XX XX XX</li>
+                        <li><i class="fas fa-envelope"></i> contact@eniolastore.bj</li>
+                    </ul>
+                    <div class="payment-methods">
+                        <span>Paiement accepté:</span>
+                        <div class="payment-icons">
+                            <span class="payment-badge">MTN</span>
+                            <span class="payment-badge">Moov</span>
+                            <span class="payment-badge">Celtiis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Eniola Store. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="JS/Js_index.js"></script>
+    <script src="JS/boutique.js"></script>
+</body>
+
+</html>

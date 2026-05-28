@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paiement - Eniola Store</title>
+    <link rel="stylesheet" href="CSS/Css_index.css">
+    <link rel="stylesheet" href="CSS/paiement.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="../index.html">
+                        <h1>Eniola <span>Store</span></h1>
+                    </a>
+                </div>
+                
+                <nav class="nav-menu" id="navMenu">
+                    <ul>
+                        <li><a href="../index.html">Accueil</a></li>
+                        <li><a href="boutique.html">Boutique</a></li>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <a href="connexion.html" class="icon-btn">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <a href="panier.html" class="icon-btn cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Accueil</a>
+            <span>/</span>
+            <a href="panier.html">Panier</a>
+            <span>/</span>
+            <span>Paiement</span>
+        </div>
+    </div>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <div class="container">
+            <!-- Progress Steps -->
+            <div class="checkout-steps">
+                <div class="step completed">
+                    <div class="step-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <span>Panier</span>
+                </div>
+                <div class="step-line completed"></div>
+                <div class="step active">
+                    <div class="step-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <span>Livraison</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <span>Paiement</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <span>Confirmation</span>
+                </div>
+            </div>
+
+            <div class="checkout-container">
+                <!-- Formulaire de commande -->
+                <div class="checkout-form-section">
+                    <form id="checkoutForm">
+                        <!-- Informations de livraison -->
+                        <div class="form-section">
+                            <h2>
+                                <i class="fas fa-map-marker-alt"></i>
+                                Informations de livraison
+                            </h2>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">Prénom <span class="required">*</span></label>
+                                    <input type="text" id="firstName" name="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Nom <span class="required">*</span></label>
+                                    <input type="text" id="lastName" name="lastName" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Téléphone <span class="required">*</span></label>
+                                <input type="tel" id="phone" name="phone" placeholder="+229 XX XX XX XX" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="exemple@email.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address">Adresse de livraison <span class="required">*</span></label>
+                                <textarea id="address" name="address" rows="3" placeholder="Rue, quartier, immeuble..." required></textarea>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">Ville <span class="required">*</span></label>
+                                    <select id="city" name="city" required>
+                                        <option value="">Sélectionnez une ville</option>
+                                        <option value="cotonou">Cotonou</option>
+                                        <option value="porto-novo">Porto-Novo</option>
+                                        <option value="abomey-calavi">Abomey-Calavi</option>
+                                        <option value="parakou">Parakou</option>
+                                        <option value="djougou">Djougou</option>
+                                        <option value="bohicon">Bohicon</option>
+                                        <option value="kandi">Kandi</option>
+                                        <option value="natitingou">Natitingou</option>
+                                        <option value="save">Savè</option>
+                                        <option value="abomey">Abomey</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="postalCode">Code postal</label>
+                                    <input type="text" id="postalCode" name="postalCode">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notes">Notes de livraison (optionnel)</label>
+                                <textarea id="notes" name="notes" rows="2" placeholder="Indications supplémentaires pour le livreur..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Mode de paiement -->
+                        <div class="form-section">
+                            <h2>
+                                <i class="fas fa-credit-card"></i>
+                                Mode de paiement
+                            </h2>
+
+                            <div class="payment-methods">
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="mtn" checked>
+                                    <div class="payment-card">
+                                        <div class="payment-logo mtn-logo">
+                                            <i class="fas fa-mobile-alt"></i>
+                                            <span>MTN Money</span>
+                                        </div>
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                </label>
+
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="moov">
+                                    <div class="payment-card">
+                                        <div class="payment-logo moov-logo">
+                                            <i class="fas fa-mobile-alt"></i>
+                                            <span>Moov Money</span>
+                                        </div>
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                </label>
+
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="celtiis">
+                                    <div class="payment-card">
+                                        <div class="payment-logo celtiis-logo">
+                                            <i class="fas fa-mobile-alt"></i>
+                                            <span>Celtiis Cash</span>
+                                        </div>
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                </label>
+
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="cod">
+                                    <div class="payment-card">
+                                        <div class="payment-logo cod-logo">
+                                            <i class="fas fa-money-bill-wave"></i>
+                                            <span>Paiement à la livraison</span>
+                                        </div>
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Champ numéro de téléphone pour paiement mobile -->
+                            <div class="payment-phone-section" id="paymentPhoneSection">
+                                <div class="form-group">
+                                    <label for="paymentPhone">Numéro de téléphone pour le paiement <span class="required">*</span></label>
+                                    <input type="tel" id="paymentPhone" name="paymentPhone" placeholder="+229 XX XX XX XX">
+                                    <small class="form-hint">
+                                        <i class="fas fa-info-circle"></i>
+                                        Vous recevrez une notification de paiement sur ce numéro
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Conditions générales -->
+                        <div class="form-section">
+                            <div class="terms-section">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="terms" name="terms" required>
+                                    <span>J'accepte les <a href="#">conditions générales de vente</a> et la <a href="#">politique de confidentialité</a></span>
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Résumé de commande -->
+                <div class="order-summary">
+                    <h2>Résumé de la commande</h2>
+
+                    <!-- Articles -->
+                    <div class="summary-items" id="summaryItems">
+                        <!-- Articles générés dynamiquement -->
+                    </div>
+
+                    <!-- Totaux -->
+                    <div class="summary-totals">
+                        <div class="summary-line">
+                            <span>Sous-total</span>
+                            <span id="summarySubtotal">0 FCFA</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Livraison</span>
+                            <span id="summaryShipping">Gratuit</span>
+                        </div>
+                        <div class="summary-line promo-line" id="promoLine" style="display: none;">
+                            <span>Réduction</span>
+                            <span id="summaryPromo">-0 FCFA</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-total">
+                            <span>Total à payer</span>
+                            <span id="summaryTotal">0 FCFA</span>
+                        </div>
+                    </div>
+
+                    <!-- Bouton de paiement -->
+                    <button type="submit" form="checkoutForm" class="btn btn-primary btn-place-order" id="placeOrderBtn">
+                        <i class="fas fa-lock"></i>
+                        Confirmer la commande
+                    </button>
+
+                    <!-- Sécurité -->
+                    <div class="security-info">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Paiement 100% sécurisé</span>
+                    </div>
+
+                    <!-- Retour au panier -->
+                    <a href="panier.html" class="back-to-cart">
+                        <i class="fas fa-arrow-left"></i>
+                        Retour au panier
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Eniola Store</h3>
+                    <p>Votre destination mode au Bénin. Portez la différence avec style et élégance.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="boutique.html">Boutique</a></li>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="compte.html">Mon compte</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Catégories</h4>
+                    <ul>
+                        <li><a href="boutique.html?cat=vetements">Vêtements</a></li>
+                        <li><a href="boutique.html?cat=pagnes">Pagnes</a></li>
+                        <li><a href="boutique.html?cat=chaussures">Chaussures</a></li>
+                        <li><a href="boutique.html?cat=accessoires">Accessoires</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Cotonou, Bénin</li>
+                        <li><i class="fas fa-phone"></i> +229 XX XX XX XX</li>
+                        <li><i class="fas fa-envelope"></i> contact@eniolastore.bj</li>
+                    </ul>
+                    <div class="payment-methods">
+                        <span>Paiement accepté:</span>
+                        <div class="payment-icons">
+                            <span class="payment-badge">MTN</span>
+                            <span class="payment-badge">Moov</span>
+                            <span class="payment-badge">Celtiis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Eniola Store. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Modal -->
+    <div class="modal" id="loadingModal">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <h3>Traitement de votre commande...</h3>
+            <p>Veuillez patienter</p>
+        </div>
+    </div>
+
+    <script src="JS/Js_index.js"></script>
+    <script src="paiement.html"></script>
+</body>
+</html>

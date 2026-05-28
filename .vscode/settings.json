@@ -1,0 +1,22 @@
+{
+    "powerquery.client.additionalSymbolsDirectories": [
+        "c:/Users/FORTUNE/Eniola_store/.vscode/excel-pq-symbols"
+    ],
+    "editor.inlayHints.enabled": true,
+    "editor.inlayHints.fontFamily": "JetBrains Mono",
+    "editor.inlayHints.fontSize": 12,
+    "accessibility.signals.lineHasError": {
+        "sound": "on"
+    },
+    "accessibility.signals.lineHasWarning": {
+        "sound": "on",
+        "announcement": "auto"
+    },
+    "accessibility.signals.lineHasInlineSuggestion": {
+        "sound": "on"
+    },
+    "workbench.statusBar.visible": true,
+    "editor.bracketPairColorization.enabled": true,
+    "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+    "editor.guides.bracketPairs": true
+}

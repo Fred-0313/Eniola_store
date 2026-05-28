@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail Produit - Eniola Store</title>
+    <link rel="stylesheet" href="CSS/Css_index.css">
+    <link rel="stylesheet" href="CSS/produit_detail.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="../index.html">
+                        <h1>Eniola <span>Store</span></h1>
+                    </a>
+                </div>
+                
+                <nav class="nav-menu" id="navMenu">
+                    <ul>
+                        <li><a href="../index.html">Accueil</a></li>
+                        <li><a href="boutique.html">Boutique</a></li>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <a href="connexion.html" class="icon-btn">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <a href="panier.html" class="icon-btn cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Accueil</a>
+            <span>/</span>
+            <a href="boutique.html">Boutique</a>
+            <span>/</span>
+            <span id="productCategory">Vêtements</span>
+            <span>/</span>
+            <span id="productName">Produit</span>
+        </div>
+    </div>
+
+    <!-- Détail Produit -->
+    <section class="product-detail-section">
+        <div class="container">
+            <div class="product-detail-container">
+                <!-- Galerie d'images -->
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <img id="mainImage" src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=800" alt="Produit">
+                        <button class="zoom-btn" id="zoomBtn">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                        <button class="favorite-btn" id="favoriteBtn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="thumbnail-images">
+                        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=200" alt="Image 1" class="thumbnail active">
+                        <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=200" alt="Image 2" class="thumbnail">
+                        <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=200" alt="Image 3" class="thumbnail">
+                        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=200" alt="Image 4" class="thumbnail">
+                    </div>
+                </div>
+
+                <!-- Informations du produit -->
+                <div class="product-info-detail">
+                    <div class="product-badge-container">
+                        <span class="badge badge-new">Nouveau</span>
+                        <span class="badge badge-stock" id="stockBadge">En stock</span>
+                    </div>
+
+                    <h1 id="productTitle">Robe Élégante</h1>
+                    
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-count">(48 avis)</span>
+                    </div>
+
+                    <div class="product-price-detail">
+                        <span class="current-price" id="currentPrice">15,000 FCFA</span>
+                        <span class="old-price" id="oldPrice" style="display: none;">20,000 FCFA</span>
+                        <span class="discount-badge" id="discountBadge" style="display: none;">-25%</span>
+                    </div>
+
+                    <div class="product-description">
+                        <h3>Description</h3>
+                        <p id="productDescription">
+                            Magnifique robe élégante parfaite pour toutes les occasions. Confectionnée avec des matériaux de haute qualité, 
+                            cette robe allie confort et style. Sa coupe flatteuse et ses finitions soignées en font un incontournable 
+                            de votre garde-robe.
+                        </p>
+                    </div>
+
+                    <!-- Sélection de taille -->
+                    <div class="product-option">
+                        <h3>Taille</h3>
+                        <div class="size-options" id="sizeOptions">
+                            <button class="size-btn" data-size="S">S</button>
+                            <button class="size-btn" data-size="M">M</button>
+                            <button class="size-btn active" data-size="L">L</button>
+                            <button class="size-btn" data-size="XL">XL</button>
+                            <button class="size-btn" data-size="XXL">XXL</button>
+                        </div>
+                        <a href="#" class="size-guide-link">
+                            <i class="fas fa-ruler"></i> Guide des tailles
+                        </a>
+                    </div>
+
+                    <!-- Sélection de couleur -->
+                    <div class="product-option">
+                        <h3>Couleur: <span id="selectedColorName">Noir</span></h3>
+                        <div class="color-options-detail">
+                            <button class="color-btn active" data-color="noir" style="background: #000;" title="Noir"></button>
+                            <button class="color-btn" data-color="blanc" style="background: #fff; border: 2px solid #ddd;" title="Blanc"></button>
+                            <button class="color-btn" data-color="rouge" style="background: #ef4444;" title="Rouge"></button>
+                            <button class="color-btn" data-color="bleu" style="background: #3b82f6;" title="Bleu"></button>
+                            <button class="color-btn" data-color="vert" style="background: #10b981;" title="Vert"></button>
+                        </div>
+                    </div>
+
+                    <!-- Quantité -->
+                    <div class="product-option">
+                        <h3>Quantité</h3>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" id="decreaseQty">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10" readonly>
+                            <button class="qty-btn" id="increaseQty">+</button>
+                        </div>
+                        <span class="stock-info">
+                            <i class="fas fa-check-circle"></i> 
+                            <span id="stockCount">15 articles en stock</span>
+                        </span>
+                    </div>
+
+                    <!-- Boutons d'action -->
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-add-to-cart" id="addToCartBtn">
+                            <i class="fas fa-shopping-cart"></i>
+                            Ajouter au panier
+                        </button>
+                        <button class="btn btn-secondary btn-buy-now" id="buyNowBtn">
+                            <i class="fas fa-bolt"></i>
+                            Acheter maintenant
+                        </button>
+                    </div>
+
+                    <!-- Informations supplémentaires -->
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-tag"></i>
+                            <span><strong>Catégorie:</strong> <span id="categoryMeta">Vêtements</span></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-barcode"></i>
+                            <span><strong>SKU:</strong> <span id="skuMeta">VET-001</span></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-share-alt"></i>
+                            <span><strong>Partager:</strong></span>
+                            <div class="share-buttons">
+                                <a href="#" class="share-btn"><i class="fab fa-facebook"></i></a>
+                                <a href="#" class="share-btn"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="share-btn"><i class="fab fa-whatsapp"></i></a>
+                                <a href="#" class="share-btn"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Garanties -->
+                    <div class="product-guarantees">
+                        <div class="guarantee-item">
+                            <i class="fas fa-shipping-fast"></i>
+                            <div>
+                                <strong>Livraison rapide</strong>
+                                <p>Livraison en quelques minutes</p>
+                            </div>
+                        </div>
+                        <div class="guarantee-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <strong>Paiement sécurisé</strong>
+                                <p>100% sécurisé</p>
+                            </div>
+                        </div>
+                        <div class="guarantee-item">
+                            <i class="fas fa-undo-alt"></i>
+                            <div>
+                                <strong>Retour gratuit</strong>
+                                <p>Sous 7 jours</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Onglets d'informations -->
+            <div class="product-tabs">
+                <div class="tab-headers">
+                    <button class="tab-header active" data-tab="details">Détails</button>
+                    <button class="tab-header" data-tab="shipping">Livraison</button>
+                    <button class="tab-header" data-tab="reviews">Avis (48)</button>
+                </div>
+
+                <div class="tab-content">
+                    <div class="tab-pane active" id="details">
+                        <h3>Spécifications du produit</h3>
+                        <table class="specs-table">
+                            <tr>
+                                <td><strong>Matériau:</strong></td>
+                                <td>Coton 100%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Coupe:</strong></td>
+                                <td>Ajustée</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Longueur:</strong></td>
+                                <td>Mi-longue</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Entretien:</strong></td>
+                                <td>Lavage en machine à 30°</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Origine:</strong></td>
+                                <td>Bénin</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="tab-pane" id="shipping">
+                        <h3>Informations de livraison</h3>
+                        <div class="shipping-info">
+                            <div class="shipping-option">
+                                <i class="fas fa-motorcycle"></i>
+                                <div>
+                                    <h4>Livraison rapide</h4>
+                                    <p>Livraison en quelques minutes après validation du paiement</p>
+                                    <p><strong>Zones couvertes:</strong> Cotonou, Porto-Novo, Abomey-Calavi</p>
+                                </div>
+                            </div>
+                            <div class="shipping-option">
+                                <i class="fas fa-truck"></i>
+                                <div>
+                                    <h4>Livraison standard</h4>
+                                    <p>Livraison sous 24-48h pour les autres villes du Bénin</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="reviews">
+                        <h3>Avis clients</h3>
+                        
+                        <div class="reviews-summary">
+                            <div class="overall-rating">
+                                <div class="rating-number">4.5</div>
+                                <div class="rating-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <div class="rating-text">Basé sur 48 avis</div>
+                            </div>
+                            <div class="rating-breakdown">
+                                <div class="rating-bar">
+                                    <span>5★</span>
+                                    <div class="bar"><div class="fill" style="width: 70%"></div></div>
+                                    <span>34</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>4★</span>
+                                    <div class="bar"><div class="fill" style="width: 20%"></div></div>
+                                    <span>10</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>3★</span>
+                                    <div class="bar"><div class="fill" style="width: 6%"></div></div>
+                                    <span>3</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>2★</span>
+                                    <div class="bar"><div class="fill" style="width: 2%"></div></div>
+                                    <span>1</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>1★</span>
+                                    <div class="bar"><div class="fill" style="width: 0%"></div></div>
+                                    <span>0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="reviews-list">
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <div class="reviewer-info">
+                                        <div class="reviewer-avatar">A</div>
+                                        <div>
+                                            <h4>Aminata D.</h4>
+                                            <div class="review-stars">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="review-date">Il y a 2 jours</span>
+                                </div>
+                                <p class="review-text">
+                                    Excellente qualité ! La robe est encore plus belle en vrai. La taille correspond parfaitement. 
+                                    Livraison ultra rapide. Je recommande vivement !
+                                </p>
+                            </div>
+
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <div class="reviewer-info">
+                                        <div class="reviewer-avatar">M</div>
+                                        <div>
+                                            <h4>Marie K.</h4>
+                                            <div class="review-stars">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="review-date">Il y a 5 jours</span>
+                                </div>
+                                <p class="review-text">
+                                    Très belle robe, confortable. Juste un peu longue pour moi mais sinon parfait.
+                                </p>
+                            </div>
+
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <div class="reviewer-info">
+                                        <div class="reviewer-avatar">F</div>
+                                        <div>
+                                            <h4>Fatima B.</h4>
+                                            <div class="review-stars">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="review-date">Il y a 1 semaine</span>
+                                </div>
+                                <p class="review-text">
+                                    Superbe ! J'adore cette robe. Le tissu est de qualité et la coupe est élégante. 
+                                    Service client très réactif également.
+                                </p>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-secondary">Voir tous les avis</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produits similaires -->
+            <div class="related-products">
+                <h2 class="section-title">Produits similaires</h2>
+                <div class="products-grid" id="relatedProducts">
+                    <!-- Produits similaires générés dynamiquement -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Eniola Store</h3>
+                    <p>Votre destination mode au Bénin. Portez la différence avec style et élégance.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="boutique.html">Boutique</a></li>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="compte.html">Mon compte</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Catégories</h4>
+                    <ul>
+                        <li><a href="boutique.html?cat=vetements">Vêtements</a></li>
+                        <li><a href="boutique.html?cat=pagnes">Pagnes</a></li>
+                        <li><a href="boutique.html?cat=chaussures">Chaussures</a></li>
+                        <li><a href="boutique.html?cat=accessoires">Accessoires</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Cotonou, Bénin</li>
+                        <li><i class="fas fa-phone"></i> +229 XX XX XX XX</li>
+                        <li><i class="fas fa-envelope"></i> contact@eniolastore.bj</li>
+                    </ul>
+                    <div class="payment-methods">
+                        <span>Paiement accepté:</span>
+                        <div class="payment-icons">
+                            <span class="payment-badge">MTN</span>
+                            <span class="payment-badge">Moov</span>
+                            <span class="payment-badge">Celtiis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Eniola Store. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Zoom Image -->
+    <div class="modal" id="zoomModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img id="zoomedImage" src="" alt="Image agrandie">
+        </div>
+    </div>
+
+    <script src="JS/Js_index.js"></script>
+    <script src="../js/product-detail.js"></script>
+</body>
+</html>
